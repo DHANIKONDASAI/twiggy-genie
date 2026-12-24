@@ -1,10 +1,10 @@
-import { PrismaClient } from '@prisma/client';
+﻿import { PrismaClient } from '@prisma/client';
 import * as fs from 'fs';
 import * as path from 'path';
 
 const prisma = new PrismaClient();
 
-const DATA_DIR = path.resolve(__dirname, '../../data');
+const DATA_DIR = path.resolve(import.meta.dirname, '../../data');
 
 async function main() {
   // Clear existing data (respect FK order)
@@ -78,3 +78,4 @@ main()
   .finally(async () => {
     await prisma.$disconnect();
   });
+
