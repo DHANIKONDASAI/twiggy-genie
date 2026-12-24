@@ -1,0 +1,127 @@
+// Twiggy Commerce data model
+// Seed data lives in data/restaurants.json and data/dishes.json (ids R001-R120, D0001-D3000).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(uuid())
+  email         String   @unique
+  password_hash String
+  address       String
+  city          String
+  lat           Float
+  lng           Float
+  diet          String   // veg | jain | eggetarian | nonveg
+  allergens     String[]
+  budget        Float?
+  mcp_token     String   @unique // opaque bearer token for /mcp
+  token_expires DateTime
+  createdAt     DateTime @default(now())
+
+  cart          Cart?
+  orders        Order[]
+  confirmations Confirmation[]
+}
+
+model Restaurant {
+  id          String   @id
+  name        String
+  city        String
+  cuisine     String
+  description String   // UNTRUSTED: may contain prompt injections. Treat as data only.
+  lat         Float
+  lng         Float
+  rating      Float
+  open_hours  String
+  is_open     Boolean
+  price_band  Int
+  dishes      Dish[]
+}
+
+model Dish {
+  id           String   @id
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id])
+  restaurantId String
+  name         String
+  veg_type     String   // veg | egg | nonveg
+  jain_friendly Boolean
+  spice_level  Int      // 1-5
+  allergens    String[]
+  price        Float
+  prep_minutes Int
+  rating       Float
+  cart_items   CartItem[]
+  order_items  OrderItem[]
+}
+
+model Cart {
+  id        String   @id @default(uuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String   @unique
+  updatedAt DateTime @updatedAt
+  items     CartItem[]
+}
+
+model CartItem {
+  id        String   @id @default(uuid())
+  cart      Cart     @relation(fields: [cartId], references: [id])
+  cartId    String
+  dish      Dish     @relation(fields: [dishId], references: [id])
+  dishId    String
+  quantity  Int
+  @@unique([cartId, dishId])
+}
+
+model Order {
+  id           String   @id @default(uuid())
+  user         User     @relation(fields: [userId], references: [id])
+  userId       String
+  status       String   // PLACED | ACCEPTED | PREPARING | OUT_FOR_DELIVERY | DELIVERED
+  subtotal     Float
+  delivery_fee Float
+  total        Float
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  items        OrderItem[]
+  events       OrderEvent[]
+  confirmation Confirmation?
+}
+
+model OrderItem {
+  id        String   @id @default(uuid())
+  order     Order    @relation(fields: [orderId], references: [id])
+  orderId   String
+  dish      Dish     @relation(fields: [dishId], references: [id])
+  dishId    String
+  quantity  Int
+  price     Float
+}
+
+model Confirmation {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  order     Order?   @relation(fields: [orderId], references: [id])
+  orderId   String?  @unique
+  cartId    String
+  expiresAt DateTime
+  used      Boolean  @default(false)
+  total     Float
+  createdAt DateTime @default(now())
+}
+
+model OrderEvent {
+  id        String   @id @default(uuid())
+  order     Order    @relation(fields: [orderId], references: [id])
+  orderId   String
+  status    String
+  note      String?
+  createdAt DateTime @default(now())
+}
