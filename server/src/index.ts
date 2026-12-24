@@ -1,4 +1,4 @@
-import 'dotenv/config';
+﻿import 'dotenv/config';
 import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
@@ -352,8 +352,8 @@ app.post('/mcp', mcpAuth, async (req: Request, res: Response) => {
     clientId: 'twiggy-web',
     scopes: [],
   };
-  server.connect(transport);
-  await transport.handleRequest(req, res, undefined);
+  await server.connect(transport);
+  await transport.handleRequest(req, res, req.body);
 });
 
 app.get('/mcp', mcpAuth, async (req: Request, res: Response) => {
@@ -487,4 +487,7 @@ const PORT = Number(process.env.PORT) || 3001;
 app.listen(PORT, () => {
   console.log(`Twiggy server listening on http://localhost:${PORT}`);
 });
+
+
+
 
