@@ -1,4 +1,4 @@
-import { Router } from 'express';
+﻿import { Router } from 'express';
 import { runGenie, type ChatTurn } from '../lib/genie.js';
 import { extractBearerToken, getUserFromToken } from '../lib/auth.js';
 
@@ -44,7 +44,7 @@ genieRouter.post('/chat', async (req, res) => {
       token: token as string,
       baseUrl,
       apiKey,
-      model: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
+      model: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
       history,
       onEvent: (event) => {
         res.write(`data: ${JSON.stringify(event)}\n\n`);
@@ -57,3 +57,4 @@ genieRouter.post('/chat', async (req, res) => {
     res.end();
   }
 });
+
