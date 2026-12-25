@@ -1,6 +1,7 @@
-﻿import { Router } from 'express';
+import { Router } from 'express';
 import { runGenie, type ChatTurn } from '../lib/genie.js';
 import { extractBearerToken, getUserFromToken } from '../lib/auth.js';
+import { db } from '../lib/db.js';
 
 export const genieRouter = Router();
 
@@ -36,6 +37,25 @@ genieRouter.post('/chat', async (req, res) => {
   res.setHeader('Connection', 'keep-alive');
   res.flushHeaders?.();
 
+  let profile: string | undefined;
+  try {
+    const saved = await db.user.findUnique({
+      where: { id: (user as { id: string }).id },
+      select: { diet: true, allergens: true, budget: true, city: true, address: true },
+    });
+    if (saved) {
+      profile = [
+        `diet ${saved.diet}`,
+        `allergens ${saved.allergens.length ? saved.allergens.join(', ') : 'none'}`,
+        `budget ${saved.budget ?? 'not set'}`,
+        `city ${saved.city ?? 'unknown'}`,
+        `address ${saved.address ?? 'unknown'}`,
+      ].join('; ');
+    }
+  } catch {
+    profile = undefined;
+  }
+
   const port = Number(process.env.PORT) || 3001;
   const baseUrl = process.env.PUBLIC_BASE_URL || `http://127.0.0.1:${port}`;
 
@@ -44,8 +64,9 @@ genieRouter.post('/chat', async (req, res) => {
       token: token as string,
       baseUrl,
       apiKey,
-      model: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
+      model: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
       history,
+      profile,
       onEvent: (event) => {
         res.write(`data: ${JSON.stringify(event)}\n\n`);
       },
@@ -57,4 +78,3 @@ genieRouter.post('/chat', async (req, res) => {
     res.end();
   }
 });
-

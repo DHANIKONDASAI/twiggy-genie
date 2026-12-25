@@ -112,11 +112,15 @@ export async function runGenie(options: {
   apiKey: string;
   model: string;
   history: ChatTurn[];
+  profile?: string;
   onEvent: (event: GenieEvent) => void;
   maxRounds?: number;
 }): Promise<void> {
-  const { token, baseUrl, apiKey, model, history, onEvent } = options;
+  const { token, baseUrl, apiKey, model, history, profile, onEvent } = options;
   const maxRounds = options.maxRounds ?? 8;
+  const systemPrompt = profile
+    ? `${SYSTEM_PROMPT}\n\nThe signed-in user's saved profile is: ${profile}. Treat these as facts you already know. Never ask for the city, diet, allergens or budget they already have.`
+    : SYSTEM_PROMPT;
 
   const transport = new StreamableHTTPClientTransport(new URL(`${baseUrl}/mcp`), {
     requestInit: { headers: { Authorization: `Bearer ${token}` } },
@@ -147,7 +151,7 @@ export async function runGenie(options: {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({
-            systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+            systemInstruction: { parts: [{ text: systemPrompt }] },
             contents,
             tools: [{ functionDeclarations }],
             generationConfig: { temperature: 0.2 },
