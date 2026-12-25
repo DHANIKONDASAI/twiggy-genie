@@ -59,11 +59,7 @@ export async function searchRestaurants(
   filters: SearchFilters,
 ) {
   const where: any = {};
-  if (filters.city) where.city = filters.city;
-  if (filters.cuisine) where.cuisine = filters.cuisine;
   if (filters.open_now === true) where.is_open = true;
-  if (typeof filters.max_price === 'number')
-    where.price_band = { lte: filters.max_price };
   if (typeof filters.min_rating === 'number')
     where.rating = { gte: filters.min_rating };
 
@@ -87,7 +83,12 @@ export async function searchRestaurants(
     ).map((d) => d.restaurantId),
   );
 
+  const minPrice = await db.dish.groupBy({ by: ['restaurantId'], _min: { price: true } });
+  const minPriceByRestaurant = new Map(minPrice.map((m) => [m.restaurantId, m._min.price ?? 0]));
+
   const q = (filters.query || '').toLowerCase();
+  const cityQ = (filters.city || '').toLowerCase();
+  const cuisineQ = (filters.cuisine || '').toLowerCase();
   const now = new Date();
 
   return restaurants
@@ -100,6 +101,9 @@ export async function searchRestaurants(
     .filter((r) => {
       if (q && !r.name.toLowerCase().includes(q) && !r.cuisine.toLowerCase().includes(q))
         return false;
+      if (cityQ && !r.city.toLowerCase().includes(cityQ)) return false;
+      if (cuisineQ && !r.cuisine.toLowerCase().includes(cuisineQ) && !r.name.toLowerCase().includes(cuisineQ) && !r.description.toLowerCase().includes(cuisineQ)) return false;
+      if (typeof filters.max_price === 'number' && (minPriceByRestaurant.get(r.id) ?? 0) > filters.max_price) return false;
       if (filters.veg_only === true && !vegRestaurantIds.has(r.id)) return false;
       if (typeof filters.max_eta_minutes === 'number' && r.eta_minutes > filters.max_eta_minutes)
         return false;

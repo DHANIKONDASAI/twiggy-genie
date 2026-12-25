@@ -232,6 +232,7 @@ export async function runGenie(options: {
         try {
           const result = await client.callTool({ name, arguments: args });
           const { parsed } = textFromToolResult(result);
+        console.log('[tool]', name, JSON.stringify(parsed).slice(0, 400));
           onEvent({ type: 'tool_result', name, result: parsed });
           responseParts.push({
             functionResponse: {
@@ -241,6 +242,7 @@ export async function runGenie(options: {
           });
         } catch (error) {
           const message = error instanceof Error ? error.message : String(error);
+        console.error('[tool error]', name, message);
           onEvent({ type: 'tool_result', name, result: { error: message } });
           responseParts.push({
             functionResponse: { name, response: { error: message } },

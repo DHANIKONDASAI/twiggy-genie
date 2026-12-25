@@ -1,4 +1,4 @@
-﻿import 'dotenv/config';
+import 'dotenv/config';
 import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
@@ -167,60 +167,36 @@ function buildMcpServer(user: TokenUser) {
         name: 'get_menu',
         description: 'Get a restaurant menu, optionally filtered.',
         inputSchema: zodToJsonSchema(getMenuSchema),
-        outputSchema: zodToJsonSchema(
-          z.object({
-            restaurant: z.object({ id: z.string(), name: z.string(), description: z.string() }),
-            dishes: z.array(
-              z.object({
-                id: z.string(),
-                name: z.string(),
-                veg_type: z.string(),
-                jain_friendly: z.boolean(),
-                spice_level: z.number(),
-                allergens: z.array(z.string()),
-                price: z.number(),
-                prep_minutes: z.number(),
-                rating: z.number(),
-              }),
-            ),
-          }),
-        )
       },
       {
         name: 'add_to_cart',
         description: 'Add a dish to the cart (validates diet & allergens).',
-        inputSchema: zodToJsonSchema(addToCartSchema),
-        outputSchema: zodToJsonSchema(z.object({})),
+        inputSchema: zodToJsonSchema(addToCartSchema),
       },
       {
         name: 'view_cart',
         description: 'View the current cart with totals.',
-        inputSchema: zodToJsonSchema(z.object({})),
-        outputSchema: zodToJsonSchema(z.object({})),
+        inputSchema: zodToJsonSchema(z.object({})),
       },
       {
         name: 'preview_order',
         description: 'Validate the cart and get a confirmation id.',
-        inputSchema: zodToJsonSchema(z.object({})),
-        outputSchema: zodToJsonSchema(z.object({})),
+        inputSchema: zodToJsonSchema(z.object({})),
       },
       {
         name: 'place_order',
         description: 'Place the order using a confirmation id.',
-        inputSchema: zodToJsonSchema(placeOrderSchema),
-        outputSchema: zodToJsonSchema(z.object({})),
+        inputSchema: zodToJsonSchema(placeOrderSchema),
       },
       {
         name: 'track_order',
         description: 'Track an order status and event history.',
-        inputSchema: zodToJsonSchema(trackOrderSchema),
-        outputSchema: zodToJsonSchema(z.object({})),
+        inputSchema: zodToJsonSchema(trackOrderSchema),
       },
       {
         name: 'cancel_order',
         description: 'Cancel an order (not allowed once out for delivery).',
-        inputSchema: zodToJsonSchema(cancelOrderSchema),
-        outputSchema: zodToJsonSchema(z.object({})),
+        inputSchema: zodToJsonSchema(cancelOrderSchema),
       },
     ],
   }));
