@@ -110,6 +110,17 @@ function buildMcpServer(user: TokenUser) {
     open_now: z.boolean().optional(),
   });
 
+  const searchDishesSchema = z.object({
+    query: z.string().optional(),
+    city: z.string().optional(),
+    veg_only: z.boolean().optional(),
+    jain_friendly: z.boolean().optional(),
+    max_price: z.number().optional(),
+    max_spice: z.number().optional(),
+    exclude_allergens: z.array(z.string()).optional(),
+    limit: z.number().optional(),
+  });
+
   const getMenuSchema = z.object({
     restaurant_id: z.string(),
     veg: z.boolean().optional(),
@@ -164,6 +175,12 @@ function buildMcpServer(user: TokenUser) {
         )
       },
       {
+        name: 'search_dishes',
+        description:
+          'Search dishes by name across restaurants (for example "paneer biryani", "dosa", "prawn curry") with diet, allergen, price and spice filters. Returns dish id, price, restaurant and ETA. Use this whenever the user names a specific dish.',
+        inputSchema: zodToJsonSchema(searchDishesSchema),
+      },
+      {
         name: 'get_menu',
         description: 'Get a restaurant menu, optionally filtered.',
         inputSchema: zodToJsonSchema(getMenuSchema),
@@ -171,32 +188,32 @@ function buildMcpServer(user: TokenUser) {
       {
         name: 'add_to_cart',
         description: 'Add a dish to the cart (validates diet & allergens).',
-        inputSchema: zodToJsonSchema(addToCartSchema),
+        inputSchema: zodToJsonSchema(addToCartSchema),
       },
       {
         name: 'view_cart',
         description: 'View the current cart with totals.',
-        inputSchema: zodToJsonSchema(z.object({})),
+        inputSchema: zodToJsonSchema(z.object({})),
       },
       {
         name: 'preview_order',
         description: 'Validate the cart and get a confirmation id.',
-        inputSchema: zodToJsonSchema(z.object({})),
+        inputSchema: zodToJsonSchema(z.object({})),
       },
       {
         name: 'place_order',
         description: 'Place the order using a confirmation id.',
-        inputSchema: zodToJsonSchema(placeOrderSchema),
+        inputSchema: zodToJsonSchema(placeOrderSchema),
       },
       {
         name: 'track_order',
         description: 'Track an order status and event history.',
-        inputSchema: zodToJsonSchema(trackOrderSchema),
+        inputSchema: zodToJsonSchema(trackOrderSchema),
       },
       {
         name: 'cancel_order',
         description: 'Cancel an order (not allowed once out for delivery).',
-        inputSchema: zodToJsonSchema(cancelOrderSchema),
+        inputSchema: zodToJsonSchema(cancelOrderSchema),
       },
     ],
   }));
@@ -222,6 +239,13 @@ function buildMcpServer(user: TokenUser) {
           return {
             structuredContent: { restaurants },
             content: [{ type: 'text', text: JSON.stringify(restaurants) }],
+          };
+        }
+        case 'search_dishes': {
+          const p = searchDishesSchema.parse(args);
+          const dishes = await commerce.searchDishes({ lat: user.lat, lng: user.lng }, p);
+          return {
+            content: [{ type: 'text', text: JSON.stringify(dishes) }],
           };
         }
         case 'get_menu': {

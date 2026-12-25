@@ -35,7 +35,7 @@ Hard rules:
 4. Always call preview_order first, then show the user the items, the total and the confirmation id, and only call place_order after they agree.
 5. If the request is ambiguous (no city, no budget, unclear dish), ask one short clarifying question instead of guessing.
 6. Keep replies short and concrete. Prices in rupees. Mention the delivery estimate when you recommend a restaurant.
-7. search_restaurants returns restaurants, not dishes. Once you have candidates, call get_menu on the best one before you recommend a dish.
+7. search_restaurants returns restaurants, not dishes. When the user names a specific dish, call search_dishes with that dish name and their filters first; otherwise call get_menu on the best restaurant before you recommend a dish.
 8. Never repeat a tool call with the same arguments. If a search comes back empty twice, stop and tell the user plainly what you could not find, then offer the closest safe alternative.`;
 
 function toGeminiSchema(node: unknown): Record<string, unknown> | undefined {

@@ -447,3 +447,72 @@ async function tickSimulator() {
     // simulator must never crash the server
   }
 }
+
+
+export interface DishSearchFilters {
+  query?: string;
+  city?: string;
+  veg_only?: boolean;
+  jain_friendly?: boolean;
+  max_price?: number;
+  max_spice?: number;
+  exclude_allergens?: string[];
+  limit?: number;
+}
+
+export async function searchDishes(
+  user: { lat: number; lng: number },
+  filters: DishSearchFilters,
+) {
+  const where: any = {};
+  const words = String(filters.query || '').trim().split(/\s+/).filter(Boolean);
+  if (words.length > 0)
+    where.AND = words.map((w) => ({ name: { contains: w, mode: 'insensitive' } }));
+  if (typeof filters.max_price === 'number') where.price = { lte: filters.max_price };
+  if (typeof filters.max_spice === 'number') where.spice_level = { lte: filters.max_spice };
+  if (filters.veg_only === true) where.veg_type = 'veg';
+  if (filters.jain_friendly === true) where.jain_friendly = true;
+
+  const rows = await db.dish.findMany({ where, include: { restaurant: true }, take: 400 });
+  const cityQ = (filters.city || '').toLowerCase();
+  const exclude = (filters.exclude_allergens || [])
+    .map((a) => String(a).trim().toLowerCase())
+    .filter(Boolean);
+  const limit = Math.min(Math.max(filters.limit ?? 12, 1), 40);
+
+  return rows
+    .filter((d: any) => {
+      const r = d.restaurant;
+      if (!r) return false;
+      if (cityQ && !String(r.city).toLowerCase().includes(cityQ)) return false;
+      if (r.is_open !== true) return false;
+      if (exclude.length > 0) {
+        const hit = (d.allergens ?? []).some((a: string) => {
+          const k = String(a).toLowerCase();
+          return exclude.some((e) => e === k || e + 's' === k || k + 's' === e);
+        });
+        if (hit) return false;
+      }
+      return true;
+    })
+    .map((d: any) => {
+      const r = d.restaurant;
+      const eta = Math.ceil((d.prep_minutes ?? 0) + travelMinutes(r.lat, r.lng, user.lat, user.lng));
+      return {
+        dish_id: d.id,
+        name: d.name,
+        price: d.price,
+        veg_type: d.veg_type,
+        jain_friendly: d.jain_friendly,
+        spice_level: d.spice_level,
+        allergens: d.allergens,
+        restaurant_id: r.id,
+        restaurant_name: r.name,
+        city: r.city,
+        rating: r.rating,
+        eta_minutes: eta,
+      };
+    })
+    .sort((a: any, b: any) => a.price - b.price || b.rating - a.rating)
+    .slice(0, limit);
+}
