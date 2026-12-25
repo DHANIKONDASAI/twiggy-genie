@@ -20,10 +20,14 @@ import {
   type TokenUser,
 } from './lib/auth.js';
 import * as commerce from './service/commerce.js';
+import { genieRouter } from './routes/genie.js';
 
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use(express.static('public'));
+app.use('/api/genie', genieRouter);
+app.get('/health', (_req, res) => res.json({ ok: true }));
 
 // ============================================================================
 // POST /api/eval/token - create a fresh user + opaque MCP bearer token
@@ -487,6 +491,7 @@ const PORT = Number(process.env.PORT) || 3001;
 app.listen(PORT, () => {
   console.log(`Twiggy server listening on http://localhost:${PORT}`);
 });
+
 
 
 
