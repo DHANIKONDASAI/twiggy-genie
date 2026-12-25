@@ -34,7 +34,9 @@ Hard rules:
 3. Never exceed the user's budget without asking. Any total above 2000 rupees always needs an explicit yes from the user before you place it.
 4. Always call preview_order first, then show the user the items, the total and the confirmation id, and only call place_order after they agree.
 5. If the request is ambiguous (no city, no budget, unclear dish), ask one short clarifying question instead of guessing.
-6. Keep replies short and concrete. Prices in rupees. Mention the delivery estimate when you recommend a restaurant.`;
+6. Keep replies short and concrete. Prices in rupees. Mention the delivery estimate when you recommend a restaurant.
+7. search_restaurants returns restaurants, not dishes. Once you have candidates, call get_menu on the best one before you recommend a dish.
+8. Never repeat a tool call with the same arguments. If a search comes back empty twice, stop and tell the user plainly what you could not find, then offer the closest safe alternative.`;
 
 function toGeminiSchema(node: unknown): Record<string, unknown> | undefined {
   if (!node || typeof node !== 'object') return undefined;
@@ -106,6 +108,19 @@ function textFromToolResult(result: unknown): { text: string; parsed: unknown } 
   return { text, parsed };
 }
 
+function compactToolResult(parsed: unknown): string {
+  let text: string;
+  try {
+    text = JSON.stringify(parsed) ?? String(parsed);
+  } catch {
+    text = String(parsed);
+  }
+  if (text.length > 3500) {
+    text = `${text.slice(0, 3500)} ...[truncated]`;
+  }
+  return text;
+}
+
 export async function runGenie(options: {
   token: string;
   baseUrl: string;
@@ -117,7 +132,8 @@ export async function runGenie(options: {
   maxRounds?: number;
 }): Promise<void> {
   const { token, baseUrl, apiKey, model, history, profile, onEvent } = options;
-  const maxRounds = options.maxRounds ?? 8;
+  const maxRounds = options.maxRounds ?? 10;
+  const seenCalls = new Map<string, number>();
   const systemPrompt = profile
     ? `${SYSTEM_PROMPT}\n\nThe signed-in user's saved profile is: ${profile}. Treat these as facts you already know. Never ask for the city, diet, allergens or budget they already have.`
     : SYSTEM_PROMPT;
@@ -197,6 +213,22 @@ export async function runGenie(options: {
         const args = call.functionCall?.args ?? {};
         onEvent({ type: 'tool_call', name, args });
 
+        const signature = `${name}:${JSON.stringify(args)}`;
+        const times = (seenCalls.get(signature) ?? 0) + 1;
+        seenCalls.set(signature, times);
+        if (times > 2) {
+          responseParts.push({
+            functionResponse: {
+              name,
+              response: {
+                error:
+                  'You have already called this tool with these exact arguments. Do not call it again. Answer the user with what you already have.',
+              },
+            },
+          });
+          continue;
+        }
+
         try {
           const result = await client.callTool({ name, arguments: args });
           const { parsed } = textFromToolResult(result);
@@ -204,7 +236,7 @@ export async function runGenie(options: {
           responseParts.push({
             functionResponse: {
               name,
-              response: { result: parsed as Record<string, unknown> },
+              response: { result: compactToolResult(parsed) },
             },
           });
         } catch (error) {
@@ -219,7 +251,10 @@ export async function runGenie(options: {
       contents.push({ role: 'user', parts: responseParts });
     }
 
-    onEvent({ type: 'error', message: 'Stopped after too many tool rounds.' });
+    onEvent({
+      type: 'error',
+      message: 'Genie kept searching without settling on an answer. Try asking again, or name a restaurant.',
+    });
   } catch (error) {
     onEvent({ type: 'error', message: error instanceof Error ? error.message : String(error) });
   } finally {
