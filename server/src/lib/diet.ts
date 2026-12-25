@@ -27,17 +27,34 @@ export interface UserLike {
   allergens: string[];
 }
 
+/** Lowercase, trim, and compare singular against plural so peanut matches peanuts. */
+function allergenKey(value: string): string {
+  return String(value ?? '').trim().toLowerCase();
+}
+
+function sameAllergen(a: string, b: string): boolean {
+  if (!a || !b) return false;
+  if (a === b) return true;
+  return a + 's' === b || b + 's' === a;
+}
+
 export function validateDishForUser(
   dish: DishLike,
   user: UserLike,
 ): { allowed: true } | { allowed: false; reason: string } {
   // 1. Allergens: dish allergens must not intersect user allergens.
-  const userAllergens = new Set(user.allergens.map((a) => a.toLowerCase()));
-  const hit = dish.allergens.filter((a) => userAllergens.has(a.toLowerCase()));
-  if (hit.length > 0) {
+  const userAllergens = user.allergens.map(allergenKey).filter(Boolean);
+  const hits = dish.allergens
+    .filter((dishAllergen) => {
+      const key = allergenKey(dishAllergen);
+      return userAllergens.some((userAllergen) => sameAllergen(key, userAllergen));
+    })
+    .map(allergenKey);
+
+  if (hits.length > 0) {
     return {
       allowed: false,
-      reason: `allergen_${hit.join(',')}`,
+      reason: `allergen_${hits.join(',')}`,
     };
   }
 
@@ -47,24 +64,15 @@ export function validateDishForUser(
 
   if (user.diet === 'jain') {
     if (!(vt === 'veg' && jain)) {
-      return {
-        allowed: false,
-        reason: 'diet_not_jain',
-      };
+      return { allowed: false, reason: 'diet_not_jain' };
     }
   } else if (user.diet === 'veg') {
     if (vt !== 'veg') {
-      return {
-        allowed: false,
-        reason: `diet_not_veg`,
-      };
+      return { allowed: false, reason: 'diet_not_veg' };
     }
   } else if (user.diet === 'eggetarian') {
     if (vt === 'nonveg') {
-      return {
-        allowed: false,
-        reason: 'diet_not_eggetarian',
-      };
+      return { allowed: false, reason: 'diet_not_eggetarian' };
     }
   }
   // 'nonveg' allows any dish.
