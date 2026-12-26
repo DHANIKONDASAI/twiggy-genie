@@ -7,3 +7,7 @@ build/
 .next/
 chrome-profile/
 *.log
+
+*.bak
+*.bak2
+*.bak3
