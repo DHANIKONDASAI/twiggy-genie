@@ -1,0 +1,8 @@
+GET   /api/cart
+GET   /api/menu/:restaurantId
+GET   /api/order/track/:orderId
+POST  /api/cart/add
+POST  /api/order/cancel/:orderId
+POST  /api/order/place
+POST  /api/order/preview
+USE   /api/genie

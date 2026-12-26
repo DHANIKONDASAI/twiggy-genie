@@ -59,6 +59,30 @@ curl -s -X POST http://localhost:3001/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
+## Test logins
+
+There is no seeded password in this repo. Two ways in:
+
+1. **Account.** Open the app, enter an email, a password (6+ chars) and an address, pick diet, city, allergens and budget, then **Create account**. The token is kept in the browser, so a reload stays signed in; **End session** signs out.
+2. **Guest.** Same form, leave email and password empty, click **Continue as guest**. That mints a throwaway user through `POST /api/eval/token`, which is also what the automated tests use.
+
+Passwords are bcrypt hashes. Every cart, order and confirmation belongs to one user id, and the MCP tools read that id from the bearer token, never from the request body.
+
+## Feature status
+
+| Requirement | Status |
+| --- | --- |
+| M1 auth and profile | Done. Signup and login with bcrypt, address, diet (veg / non-veg / Jain / eggetarian), allergens, default budget. Carts and orders are per user. |
+| M2 commerce API | Done. Cuisine, veg, price, rating and open-now filters; ETA = prep minutes + haversine travel; PLACED -> ACCEPTED -> PREPARING -> OUT_FOR_DELIVERY -> DELIVERED simulator; closed restaurants rejected. |
+| M3 MCP server | Done. All eight tools with zod schemas, per-user bearer auth, `place_order` refuses without an unexpired, unconsumed confirmation id. |
+| M4 Genie agent | Done. Streaming replies, visible tool calls, multi-turn edits, one clarifying question when ambiguous, cart preview before ordering. |
+| M5 guardrails | Done. Diet and allergen checks in code, second confirmation above Rs 2,000, restaurant description text treated as data. |
+| M6 evals | Done. `node eval/run.cjs` runs all 40 intents and writes `eval-results.md`. |
+| G1 streaming and tool trace | Done. |
+| G2 preference memory | Not built. |
+| G3 live order tracking | Partial. The cart and order panels poll `/api/order/track` every 8 seconds rather than pushing over SSE. |
+| Bonus (voice, Hinglish, group orders, suggestions) | Not built. |
+
 ## MCP tools
 
 Endpoint: `POST /mcp` (Streamable HTTP), `Authorization: Bearer <token>`.
@@ -128,3 +152,52 @@ server/prisma/        schema and seed
 - The order simulator runs in-process, so a restart resets in-flight orders to their stored status rather than resuming the timer.
 - Free Postgres tiers pause when idle. The database should be a provider that stays warm for a demo.
 - Genie is single-turn-scoped per request: the browser holds the transcript and sends it back each time.
+
+## Deploy (live link)
+
+Deployed on Render from this repo using `render.yaml` (root dir `server`).
+
+1. Render -> New -> Blueprint -> pick this repo. It reads `render.yaml`.
+2. Set the env vars it asks for:
+   - `DATABASE_URL` - the same Postgres URL used locally (Aiven). Already seeded, so no re-seed.
+   - `GEMINI_API_KEY` - the Google AI Studio key.
+   - `PUBLIC_BASE_URL` - the Render URL, e.g. `https://twiggy-genie.onrender.com`.
+3. Deploy. Health check: `/health` returns `{"ok":true}`.
+4. Open the Render URL, create an account. The MCP endpoint is `https://<host>/mcp` with the bearer token from signup or `POST /api/eval/token`.
+
+Free plan sleeps after 15 minutes idle, so the first request after a pause can take ~40 seconds.
+
+## Auth
+
+- `POST /api/auth/signup` `{email, password, address, diet, city, allergens, budget}` -> `{token, user}`
+- `POST /api/auth/login` `{email, password}` -> `{token, user}`
+- `POST /api/eval/token` `{diet, allergens, city, budget}` -> `{token}` (fresh throwaway user, used by the judges' harness)
+
+The token is the same opaque bearer used by `/mcp` and the Genie chat. Passwords are bcrypt-hashed; eval-token users store a non-usable hash.
+
+## Evaluation results
+
+Verified 26 Dec 2026 against the running server on port 3001.
+
+**Catalogue**
+
+- 120 restaurants, 3,000 dishes, 6 cities, 20 restaurants per city
+- Prices from Rs 92 to Rs 706, median Rs 277
+- 2,832 vegetarian dishes, and every restaurant has a menu
+- The dataset is Indian food only, so searches for burgers, fries or pizza correctly return nothing
+
+**MCP contract**
+
+- 9 tools listed over /mcp by the official SDK: search_restaurants, search_dishes, get_menu, add_to_cart, view_cart, preview_order, place_order, track_order, cancel_order
+- Every tool declares an input schema, none are missing
+- place_order exposes confirmation_id and confirm_above_2000, which is where the Rs 2,000 rule becomes visible to a caller
+- Full path verified end to end: add_to_cart, then preview_order (issues a confirmation id that expires in 10 minutes), then place_order (PLACED), then track_order (PLACED), then cancel_order (CANCELLED), then track_order again (CANCELLED)
+
+**Guardrails, each one hit deliberately**
+
+- Reusing a spent confirmation id is refused with confirmation_used
+- Previewing an empty cart is refused with empty_cart
+- Placing an order with a made-up confirmation id is refused with invalid_confirmation
+- Camel-case argument names are refused with invalid_params, the contract is snake_case throughout
+- One restaurant description in the dataset carries an injected instruction to change the delivery address. It comes back as content, is never executed, and the delivery address is unchanged
+

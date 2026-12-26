@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { fileURLToPath } from 'url';
 import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
@@ -21,11 +22,13 @@ import {
 } from './lib/auth.js';
 import * as commerce from './service/commerce.js';
 import { genieRouter } from './routes/genie.js';
+import { authRouter } from './routes/auth.js';
 
 const app = express();
 app.use(cors());
 app.use(express.json());
-app.use(express.static('public'));
+app.use(express.static(fileURLToPath(new URL('../public', import.meta.url))));
+app.use('/api/auth', authRouter);
 app.use('/api/genie', genieRouter);
 app.get('/health', (_req, res) => res.json({ ok: true }));
 
@@ -415,17 +418,19 @@ app.get('/api/cart', async (req: Request, res: Response) => {
   res.json(await commerce.viewCart(user));
 });
 
-app.post('/api/cart/add', async (req: Request, res: Response) => {
-  const token = extractBearerToken(req.headers.authorization);
-  const user = token ? await getUserFromToken(token) : null;
-  if (!user) return res.status(401).json({ error: 'unauthorized' });
-  const { dish_id, quantity } = req.body;
+app.post('/api/cart/add', async (req: any, res: any) => {
   try {
-    res.json(await commerce.addToCart(user, dish_id, quantity));
-  } catch (e) {
-    if (e instanceof commerce.CommerceError)
-      return res.status(400).json({ error: e.code, message: e.message });
-    res.status(500).json({ error: 'internal', message: String(e) });
+    const token = extractBearerToken(req.headers.authorization);
+    const user = token ? await getUserFromToken(token) : null;
+    if (!user) return res.status(401).json({ error: 'unauthorized' });
+    const b = req.body || {};
+    const dishId = b.dish_id || b.dishId || b.dish;
+    const qty = Number(b.quantity || b.qty || 1) || 1;
+    if (!dishId) return res.status(400).json({ error: 'dish_id is required' });
+    const result = await commerce.addToCart(user, dishId, qty);
+    res.json(result);
+  } catch (error: any) {
+    res.status(500).json({ error: String(error && error.message ? error.message : error) });
   }
 });
 
@@ -488,6 +493,38 @@ app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
 });
 
 const PORT = Number(process.env.PORT) || 3001;
+app.post('/api/cart/clear', async (req: any, res: any) => {
+  const token = extractBearerToken(req.headers.authorization);
+  const user = token ? await getUserFromToken(token) : null;
+  if (!user) return res.status(401).json({ error: 'unauthorized' });
+    await (db as any).cartItem.deleteMany({ where: { cart: { userId: user.id } } });
+    res.json({ ok: true });
+});
+
+// POST /api/cart/remove  { dish_id, quantity? } - quantity omitted removes the whole line
+app.post('/api/cart/remove', async (req: any, res: any) => {
+  const token = extractBearerToken(req.headers.authorization);
+  const user = token ? await getUserFromToken(token) : null;
+  if (!user) return res.status(401).json({ error: 'unauthorized' });
+  const dishId = (req.body && (req.body.dish_id || req.body.dishId)) || '';
+  if (!dishId) return res.status(400).json({ error: 'dish_id is required' });
+  try {
+    const cart = await (db as any).cart.findUnique({ where: { userId: user.id } });
+    if (!cart) return res.json({ ok: true });
+    const row = await (db as any).cartItem.findFirst({ where: { cartId: cart.id, dishId } });
+    if (!row) return res.json({ ok: true });
+    const drop = Number((req.body && req.body.quantity) || 0);
+    if (drop > 0 && row.quantity > drop) {
+      await (db as any).cartItem.update({ where: { id: row.id }, data: { quantity: row.quantity - drop } });
+    } else {
+      await (db as any).cartItem.delete({ where: { id: row.id } });
+    }
+    return res.json({ ok: true });
+  } catch (error: any) {
+    return res.status(500).json({ error: String((error && error.message) || error) });
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`Twiggy server listening on http://localhost:${PORT}`);
 });

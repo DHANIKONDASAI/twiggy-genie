@@ -23,45 +23,56 @@
     -webkit-font-smoothing:antialiased;
   }
   .hidden{display:none !important}
-  #gate{min-height:100%;display:flex;align-items:center;justify-content:center;padding:32px 20px}
-  .gate-card{
-    width:100%;max-width:920px;display:grid;grid-template-columns:1.05fr .95fr;gap:0;
-    background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden;
-  }
-  .hero{padding:44px 40px;background:
-      radial-gradient(600px 300px at 0% 0%,#fff4ec 0%,transparent 65%),
-      linear-gradient(160deg,#fff 0%,#fff8f4 100%);
-    border-right:1px solid var(--line)}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;letter-spacing:-.01em}
+  #gate{min-height:100vh;display:grid;place-items:center;padding:26px 20px}
+  .gate-card{width:100%;max-width:1020px;display:grid;grid-template-columns:1fr 1fr;
+    background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;
+    box-shadow:0 30px 70px rgba(180,80,20,.14),0 2px 6px rgba(16,24,40,.05)}
+  .hero{position:relative;display:flex;flex-direction:column;padding:38px 34px;color:var(--ink);overflow:hidden;
+    background:radial-gradient(520px 300px at 0% 0%,#fff2e2 0%,transparent 70%),linear-gradient(165deg,#fffdfa 0%,#fff4e6 100%);background:#231007;background:#1d0d05;background-image:radial-gradient(70% 60% at 0% 0%,rgba(8,3,0,.55),rgba(8,3,0,0) 70%),linear-gradient(160deg,rgba(20,8,2,.66),rgba(10,3,0,.42)),url(/img/food1.jpg);background-size:auto,auto,cover;background-position:center,center,center;background-repeat:no-repeat}
+  .hero:before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+    background-image:radial-gradient(circle at 88% 12%,rgba(255,138,61,.18) 0,transparent 34%),radial-gradient(circle at 12% 88%,rgba(232,80,28,.12) 0,transparent 36%)}
+  .hero>*{position:relative}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16.5px;letter-spacing:-.01em;color:var(--ink)}
   .logo .mark{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:15px;
-    background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:0 6px 16px rgba(255,90,31,.32)}
-  .hero h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:26px 0 12px;font-weight:800}
-  .hero h1 span{background:linear-gradient(135deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p{color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 22px;max-width:34ch}
-  .bullets{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:11px}
-  .bullets li{display:flex;gap:10px;font-size:13.5px;color:#3b4453}
-  .bullets i{flex:none;width:18px;height:18px;border-radius:6px;background:var(--soft);color:var(--brand);
+    background:linear-gradient(135deg,#f97316,#e8501c);box-shadow:0 6px 16px rgba(232,80,28,.3)}
+  .hero h1{font-family:"Fraunces",Georgia,serif;font-size:36px;line-height:1.06;letter-spacing:-.02em;margin:22px 0 12px;font-weight:700;color:var(--ink)}
+  .hero h1 span{color:#e8501c}
+  .hero p{color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 18px;max-width:32ch}
+  .bullets{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px}
+  .bullets li{display:flex;gap:10px;font-size:13.5px;color:#4a423b}
+  .bullets i{flex:none;width:20px;height:20px;border-radius:7px;background:#ffe6d2;color:#e8501c;
     display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800}
-  .signin{padding:40px 36px;display:flex;flex-direction:column;justify-content:center}
-  .signin h2{margin:0 0 4px;font-size:17px;letter-spacing:-.01em}
-  .signin .sub{color:var(--muted);font-size:13px;margin:0 0 20px}
-  .field{margin-bottom:12px}
-  .field label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+  .dishrow{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+  .dishcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 8px;text-align:center;
+    box-shadow:0 8px 20px rgba(180,90,30,.08);transition:transform .18s ease,box-shadow .18s ease}
+  .dishcard:hover{transform:translateY(-4px) rotate(-1.5deg);box-shadow:0 16px 30px rgba(180,90,30,.16)}
+  .dishcard b{display:block;font-size:11px;font-weight:700;color:var(--ink);margin-top:4px}
+  .dishcard i{display:block;font-style:normal;font-size:10.5px;color:var(--brand);font-weight:700;margin-top:2px}
+  .dishcard .e{font-size:22px;line-height:1}
+  .signin{padding:34px 32px;display:flex;flex-direction:column;justify-content:center}
+  .signin h2{font-family:"Fraunces",Georgia,serif;margin:0 0 4px;font-size:22px;letter-spacing:-.01em;font-weight:700}
+  .signin .sub{color:var(--muted);font-size:13px;margin:0 0 16px;line-height:1.5}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .field{margin-bottom:10px}
+  .field label{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}
   .field select,.field input{
-    width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#fbfcfe;
+    width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fbf7f2;
     font-family:inherit;font-size:14px;color:var(--ink);outline:none;transition:.15s;
   }
   .field select:focus,.field input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px var(--soft)}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .btn{
     width:100%;border:none;border-radius:12px;padding:14px;font-family:inherit;font-size:14.5px;font-weight:700;
-    color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--brand),var(--brand2));
-    box-shadow:0 10px 24px rgba(255,90,31,.28);transition:.15s;
+    color:#fff;cursor:pointer;background:linear-gradient(135deg,#f97316,#e8501c);
+    box-shadow:0 10px 24px rgba(232,80,28,.3);transition:.15s;
   }
   .btn:hover{transform:translateY(-1px)}
   .btn:disabled{opacity:.55;cursor:default;transform:none}
-  .fine{font-size:11.5px;color:var(--muted);text-align:center;margin:12px 0 0;line-height:1.5}
-  .error{color:#c2291b;font-size:12.5px;margin:10px 0 0;text-align:center}
+  .links{display:flex;gap:18px;justify-content:center;margin-top:12px}
+  .links button{background:none;border:none;font-family:inherit;font-size:13px;font-weight:600;color:var(--brand);cursor:pointer;padding:0}
+  .links button:hover{text-decoration:underline}
+  .fine{font-size:11.5px;color:var(--muted);text-align:center;margin:10px 0 0;line-height:1.5}
+  .error{color:#c2291b;font-size:12.5px;margin:8px 0 0;text-align:center}
   #app{height:100%;display:flex;flex-direction:column}
   header{
     display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 22px;
@@ -129,44 +140,289 @@
     .turn{max-width:92%}
   }
 </style>
+<style>
+  @keyframes floatA{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(46px,-34px,0) scale(1.08)}}
+  @keyframes floatB{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-54px,32px,0) scale(1.12)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes popIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+  @keyframes sheen{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+  .blob{position:fixed;border-radius:50%;filter:blur(72px);opacity:.42;pointer-events:none;z-index:0}
+  .blob.b1{width:420px;height:420px;left:-130px;top:-110px;background:radial-gradient(circle,#ffb37a,#ff7a2f);animation:floatA 18s ease-in-out infinite}
+  .blob.b2{width:500px;height:500px;right:-170px;bottom:-150px;background:radial-gradient(circle,#ffd9a8,#ff9a4d);animation:floatB 22s ease-in-out infinite}
+  #gate{position:relative;z-index:1}
+  .gate-card{animation:fadeUp .55s cubic-bezier(.22,.9,.3,1) both}
+  .hero h1 span{background:linear-gradient(90deg,#ffe3cb,#ffffff,#ffd0a8,#ffe3cb);background-size:200% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite}
+  .btn{position:relative;overflow:hidden}
+  .btn:hover{box-shadow:0 16px 36px rgba(232,80,28,.42)}
+  .field input,.field select{transition:border-color .15s,box-shadow .15s,background .15s,transform .15s}
+  .field input:hover,.field select:hover{background:#fff}
+  .turn{animation:popIn .26s ease both}
+  .chip{transition:transform .15s ease,background .15s ease}
+  .chip:hover{transform:translateY(-1px)}
+  @media (prefers-reduced-motion: reduce){.blob,.gate-card,.hero h1 span,.turn{animation:none !important}}
+
+
+
+/*ui13*/
+body{background:linear-gradient(160deg,#fff7ee 0%,#fbe4ce 38%,#f4c9a4 100%)!important}
+.bgmesh,.blob{display:none!important}
+#gate{padding:26px}
+#gate .gate-card{border-radius:26px;border:1px solid rgba(255,255,255,.8);box-shadow:0 34px 90px rgba(74,32,6,.26);overflow:hidden;background:#fff}
+#gate .gate-card .hero{color:#fff;background:#160a03;background-image:linear-gradient(100deg,rgba(8,3,0,.96) 0%,rgba(8,3,0,.9) 42%,rgba(8,3,0,.46) 66%,rgba(8,3,0,.05) 92%),url(/img/hero-spread.jpg);background-size:auto,cover;background-position:center,52% 40%;background-repeat:no-repeat;padding:30px 30px 26px}
+#gate .gate-card .hero:before{display:none!important}
+.hero h1{font-size:34px;line-height:1.04;margin:16px 0 12px;text-shadow:0 2px 22px rgba(0,0,0,.55);color:#fff}
+.hero h1 span{color:inherit!important}
+.hero p{font-size:13.5px;line-height:1.6;margin:0 0 14px;max-width:30ch;color:rgba(255,255,255,.96);text-shadow:0 1px 14px rgba(0,0,0,.6)}
+.hero .points{list-style:none;padding:0;margin:0 0 15px;display:grid;gap:9px;font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.96);max-width:32ch;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.hero .points li{display:flex;gap:9px;align-items:flex-start}
+.hero .points b{flex:0 0 17px;height:17px;border-radius:50%;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.6);color:#fff;font-size:10px;line-height:15px;text-align:center;margin-top:1px;font-weight:400}
+.hero .dishes{display:flex;align-items:center;gap:0;margin:0 0 12px;padding:0;background:none;border:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;max-width:94%}
+.hero .dishes:after{content:"Biryani • Dosa • Kebab • Salad and more";margin-left:12px;font-size:11.5px;line-height:1.3;color:rgba(255,255,255,.9);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.hero .dish{background:none;border:none;border-radius:0;padding:0;position:static;text-align:left}
+.hero .dish:before{display:none!important}
+.hero .dish img{width:34px;height:34px;border-radius:50%;object-fit:cover;display:block;margin:0 0 0 -11px;border:2px solid rgba(255,255,255,.82);box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.hero .dish:first-child img{margin-left:0}
+.hero .dish span{display:none}
+.hero .mock{font-size:12px;max-width:88%;background:rgba(255,255,255,.98);border:1px solid rgba(255,255,255,.9);box-shadow:0 18px 44px rgba(0,0,0,.3)}
+.signin{background:linear-gradient(180deg,#fffdfb 0%,#fff 60%);padding:28px 32px 24px}
+.signin h2{font-size:24px;letter-spacing:-.02em;color:#2c1a10}
+.signin .sub{font-size:12.5px;line-height:1.55;color:#8d6b55;margin:0 0 14px}
+.field{margin-bottom:11px}
+.field label{display:block;font-size:9.8px;letter-spacing:.1em;text-transform:uppercase;color:#a17d64;font-weight:700;margin-bottom:5px}
+.field input,.field select{height:42px;border-radius:12px;border:1px solid #eedfd0;background:#fdf9f5;color:#3b2416;font-size:13.5px;padding:0 13px;box-shadow:inset 0 1px 2px rgba(120,70,30,.06);transition:border-color .16s,box-shadow .16s,background .16s;width:100%}
+.field input::placeholder{color:#c9ae9a}
+.field input:focus,.field select:focus{outline:none;border-color:#f2701d;background:#fff;box-shadow:0 0 0 4px rgba(242,112,29,.14)}
+.field select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23b07a52' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px}
+.grid2{gap:11px}
+.btn{height:48px;border-radius:13px;font-size:14px;font-weight:700;letter-spacing:.01em;margin-top:7px;background:linear-gradient(180deg,#ff8a3d 0%,#ee5a12 100%);box-shadow:0 12px 26px rgba(238,90,18,.34),inset 0 1px 0 rgba(255,255,255,.4);color:#fff;border:none}
+.btn:hover{transform:translateY(-1px);box-shadow:0 16px 32px rgba(238,90,18,.44),inset 0 1px 0 rgba(255,255,255,.4)}
+.links{margin-top:13px;gap:18px}
+.links button{font-size:13px;font-weight:600;color:#b8560f}
+.fine{font-size:10.8px;line-height:1.5;color:#a98b76;margin-top:12px}
+
+.hero .steps{margin-top:auto;display:grid;gap:9px;max-width:96%;padding:0;background:none;border:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.hero .step{display:flex;align-items:baseline;gap:10px;font-size:12.5px;line-height:1.35;color:rgba(255,255,255,.96);text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.hero .step i{font-style:normal;font-size:11px;font-weight:600;color:rgba(255,255,255,.62);min-width:9px;text-align:left}
+
+/*chat-polish*/
+body{background:linear-gradient(160deg,#fff8f0 0%,#fbe6d2 46%,#f6d2b3 100%)!important}
+header{background:rgba(255,253,250,.78);border-bottom:1px solid rgba(255,255,255,.7);box-shadow:0 10px 30px rgba(120,60,20,.06);padding:14px 26px}
+header .logo{color:#2c1a10;font-family:"Fraunces",Georgia,serif;font-size:17px;letter-spacing:-.01em}
+header .logo .mark{background:linear-gradient(160deg,#ff8a3d,#ee5a12);color:#fff;border-radius:11px;box-shadow:0 8px 18px rgba(238,90,18,.32)}
+.who{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #f0e0cf;border-radius:999px;padding:6px 16px 6px 6px;box-shadow:0 8px 20px rgba(120,60,20,.08)}
+.pf-av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(150deg,#ff9a4d,#e8501c);box-shadow:0 6px 14px rgba(232,80,28,.32)}
+.pf-txt{display:flex;flex-direction:column;line-height:1.25}
+.pf-txt b{font-size:12.5px;color:#2c1a10;font-weight:700;letter-spacing:-.01em}
+.pf-txt span{font-size:10.5px;color:#a08169;font-weight:600}
+.ghost{border-radius:999px;padding:9px 16px;border:1px solid #efdccb;color:#8a6a55;background:#fffdfa}
+.ghost:hover{border-color:#e8501c;color:#e8501c}
+main{grid-template-columns:minmax(0,1fr) 356px}
+.log{padding:26px 28px 8px;gap:16px;background:none}
+.bubble{font-size:14.5px;line-height:1.62;border-radius:18px;box-shadow:0 10px 26px rgba(120,60,20,.07)}
+.turn.bot .bubble{background:#fffdfa;border:1px solid #f2e4d6;border-top-left-radius:7px}
+.turn.user .bubble{background:linear-gradient(150deg,#ff9a4d,#e8501c);border-top-right-radius:7px;box-shadow:0 12px 26px rgba(232,80,28,.26)}
+.tool{border-radius:12px;border:1px solid #f2e4d6;border-left:3px solid #f59b32;background:rgba(255,255,255,.8);font-size:11px}
+.suggest{padding:2px 28px 10px}
+.suggest button{background:rgba(255,255,255,.9);border:1px solid #f2e0cd;color:#8a6a55;border-radius:999px;padding:9px 14px;font-size:12.5px;box-shadow:0 6px 16px rgba(120,60,20,.06)}
+.suggest button:hover{border-color:#e8501c;color:#e8501c;background:#fff}
+.composer{padding:8px 28px 24px;gap:10px}
+.composer input{border-radius:999px;padding:16px 22px;border:1px solid #f0dfcd;background:#fffdfa;box-shadow:inset 0 1px 2px rgba(120,70,30,.06),0 10px 26px rgba(120,60,20,.07)}
+.composer .send{border-radius:999px;padding:16px 26px;background:linear-gradient(150deg,#ff9a4d,#e8501c);box-shadow:0 12px 26px rgba(232,80,28,.3)}
+aside{background:rgba(255,255,255,.5);border-left:1px solid rgba(255,255,255,.8);padding:22px}
+.panel{background:#fffdfa;border:1px solid #f2e4d6;border-radius:20px;padding:16px 17px;box-shadow:0 14px 34px rgba(120,60,20,.08)}
+.panel h3{font-size:10.5px;letter-spacing:.12em;color:#a08169}
+
+/*ui3-login*/
+#loginPage{min-height:100vh;display:grid;place-items:center;padding:26px 20px}
+.login-shell{width:100%;max-width:900px;display:grid;grid-template-columns:1.02fr 1fr;background:#fffdfa;border:1px solid #f3e3d3;border-radius:28px;overflow:hidden;box-shadow:0 34px 80px rgba(150,70,20,.18)}
+.login-art{position:relative;padding:38px 34px;color:#fff;display:flex;flex-direction:column;justify-content:center;background-image:linear-gradient(160deg,rgba(22,9,2,.94) 0%,rgba(48,21,7,.86) 60%,rgba(30,12,3,.9) 100%),url(/img/hero-spread.jpg);background-size:cover;background-position:center 42%}
+.login-art .logo{margin-bottom:22px}
+.login-art h2{font-family:"Fraunces",Georgia,serif;font-size:32px;line-height:1.08;margin:0 0 12px;letter-spacing:-.02em;color:#fff}
+.login-art p{font-size:13.5px;line-height:1.6;color:rgba(255,255,255,.9);margin:0 0 20px;max-width:30ch}
+.login-list{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.94)}
+.login-list li{display:flex;gap:9px}
+.login-list li:before{content:"✓";color:#ffb37a;font-weight:700}
+.login-form{padding:38px 34px 30px;display:flex;flex-direction:column;justify-content:center}
+.login-form h3{font-family:"Fraunces",Georgia,serif;font-size:26px;margin:0 0 5px;color:#2c1a10;letter-spacing:-.02em}
+.login-form .sub{font-size:12.5px;color:#8d6b55;margin:0 0 18px;line-height:1.5}
+.login-form .btn{margin-top:8px}
+.back{margin:16px auto 0;background:none;border:none;font-family:inherit;font-size:12.5px;font-weight:600;color:#b8560f;cursor:pointer;padding:0}
+.back:hover{text-decoration:underline}
+.profile{position:relative}
+.profile-btn{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #f0e0cf;border-radius:999px;padding:6px 13px 6px 6px;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(120,60,20,.08);transition:border-color .16s,box-shadow .16s,transform .16s}
+.profile-btn:hover{border-color:#f3c9a8;box-shadow:0 14px 28px rgba(120,60,20,.15);transform:translateY(-1px)}
+.profile-btn .pf-av{width:32px;height:32px;border-radius:50%;font-size:13px;box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(238,90,18,.16)}
+.pf-caret{font-size:9px;color:#b09a86;margin-left:2px}
+.profile-menu{position:absolute;right:0;top:calc(100% + 10px);width:286px;background:#fffdfa;border:1px solid #f2e4d6;border-radius:20px;box-shadow:0 28px 64px rgba(90,45,15,.2);padding:16px;z-index:30}
+.pm-head{display:flex;align-items:center;gap:11px;padding-bottom:13px;border-bottom:1px solid #f4e8da}
+.pm-id{display:flex;flex-direction:column;min-width:0}
+.pm-id b{font-size:13px;color:#2c1a10;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pm-id span{font-size:11px;color:#a08169;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pm-rows{padding:10px 0 4px}
+.pm-row{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;padding:6px 0}
+.pm-row span{color:#a08169}
+.pm-row b{color:#2c1a10;font-weight:600;text-align:right}
+.pm-logout{width:100%;margin-top:8px;border:1px solid #f2ddd0;background:#fff6ef;color:#c0491a;font-family:inherit;font-size:12.5px;font-weight:700;padding:11px;border-radius:12px;cursor:pointer;transition:.16s}
+.pm-logout:hover{background:#ffeade;border-color:#f0c3a6}
+.pf-av.lg{width:38px;height:38px;font-size:15px}
+
+/*ui4-dishes*/
+.log{background-image:radial-gradient(760px 380px at 8% -6%,rgba(255,236,214,.9) 0%,transparent 62%),radial-gradient(620px 340px at 102% 8%,rgba(253,231,205,.75) 0%,transparent 60%);background-color:transparent}
+.dish-grid{display:grid;gap:12px;max-width:92%;margin:2px 0 6px 38px}
+.dish-card{display:grid;grid-template-columns:96px minmax(0,1fr) auto;align-items:center;gap:14px;background:#fffdfa;border:1px solid #f2e4d6;border-radius:20px;padding:12px;box-shadow:0 16px 34px rgba(120,60,20,.09);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.dish-card:hover{transform:translateY(-2px);box-shadow:0 22px 44px rgba(120,60,20,.14);border-color:#f0cdae}
+.dc-photo{width:96px;height:96px;border-radius:16px;overflow:hidden;background:#f7ede2}
+.dc-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.dc-body{min-width:0}
+.dc-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.dc-head h4{margin:0;font-size:14.5px;font-weight:700;color:#2c1a10;letter-spacing:-.01em;line-height:1.25}
+.dc-price{font-size:14px;font-weight:800;color:#e8501c;white-space:nowrap}
+.dc-rest{font-size:12px;color:#a08169;font-weight:600;margin-top:3px}
+.dc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.dc-chips span{font-size:10.5px;font-weight:700;color:#8a6a55;background:#fdf3ea;border:1px solid #f4e3d2;border-radius:999px;padding:4px 9px}
+.dc-add{align-self:center;border:none;border-radius:999px;padding:10px 18px;font-family:inherit;font-size:12.5px;font-weight:700;color:#fff;background:linear-gradient(150deg,#ff9a4d,#e8501c);box-shadow:0 10px 22px rgba(232,80,28,.28);cursor:pointer;transition:.16s}
+.dc-add:hover{transform:translateY(-1px);box-shadow:0 14px 26px rgba(232,80,28,.36)}
+.profile-btn{padding:5px 14px 5px 5px;gap:11px}
+.profile-btn .pf-av{width:36px;height:36px;font-size:14px}
+.profile-btn .pf-txt b{font-size:13.5px}
+.profile-btn .pf-txt span{font-size:11px}
+@media (max-width:720px){.dish-card{grid-template-columns:72px minmax(0,1fr);}.dc-photo{width:72px;height:72px}.dc-add{grid-column:1/-1;width:100%}}
+
+/*ui5-variety*/
+.profile-btn .pf-av{position:relative}
+.profile-btn .pf-av:after{content:"";position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:#22b573;border:2px solid #fff}
+.profile-btn .pf-txt b{font-size:13.5px;text-transform:capitalize}
+.profile-btn .pf-txt span{font-size:10.5px;color:#b09a86}
+
+/*ui6-salad*/
+.dc-photo img{object-position:center 55%}
+
+/*ui8-cart*/
+#cart{padding:2px 0}
+.cart-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9a8a76;margin-bottom:10px}
+.cart-line{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(120,90,50,.1)}
+.cl-qty{flex:0 0 auto;min-width:24px;height:24px;border-radius:8px;background:#fdf1e3;color:#a8663a;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.cl-body{flex:1 1 auto;min-width:0}
+.cl-name{font-size:13.5px;font-weight:600;color:#3a2d22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-rest{font-size:11px;color:#a2957f;margin-top:1px}
+.cl-price{flex:0 0 auto;font-size:13px;font-weight:700;color:#3a2d22}
+.cart-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#9a8a76}
+.cart-total span:last-child{font-size:17px;font-weight:800;letter-spacing:0;text-transform:none;color:#2f2419}
+.cart-confirm{width:100%;margin-top:14px;border:0;border-radius:14px;padding:13px 16px;font-size:14px;font-weight:700;color:#fff;cursor:pointer;
+ background:linear-gradient(135deg,#ff8a3d,#ff5f6d);box-shadow:0 10px 22px -10px rgba(255,95,109,.75);transition:transform .15s ease,box-shadow .2s ease}
+.cart-confirm:hover{transform:translateY(-1px);box-shadow:0 14px 26px -10px rgba(255,95,109,.85)}
+.cart-confirm:disabled{opacity:.6;cursor:default;transform:none}
+.cart-confirm.ready{animation:pulseReady 1.4s ease-in-out 3}
+@keyframes pulseReady{0%,100%{box-shadow:0 10px 22px -10px rgba(255,95,109,.75)}50%{box-shadow:0 0 0 6px rgba(255,138,61,.18),0 10px 22px -10px rgba(255,95,109,.75)}}
+.cart-empty{padding:18px 4px;text-align:center;color:#a2957f;font-size:12.5px;line-height:1.5}
+.cart-empty span{display:block;font-size:22px;margin-bottom:6px}
+.cart-empty p{margin:2px 0 0;font-size:11.5px;color:#b8ab96}
+.dc-add.added{background:#e8f7ee;color:#1d8a4e;border-color:#bfe8cf}
+.om-backdrop{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;
+ background:rgba(40,28,18,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .26s ease}
+.om-backdrop.in{opacity:1}
+.om-card{position:relative;width:min(340px,92vw);background:linear-gradient(170deg,#fffdf9,#fff4e8);border-radius:26px;padding:30px 24px 22px;text-align:center;
+ box-shadow:0 30px 70px -24px rgba(60,35,15,.55);transform:translateY(14px) scale(.94);transition:transform .3s cubic-bezier(.2,.9,.3,1.2);overflow:hidden}
+.om-backdrop.in .om-card{transform:translateY(0) scale(1)}
+.om-card h2{margin:14px 0 4px;font-size:22px;letter-spacing:-.02em;color:#2f2419}
+.om-sub{margin:0 0 18px;font-size:12.5px;color:#a2957f}
+.om-check{width:64px;height:64px;margin:0 auto}
+.om-check svg{width:64px;height:64px;display:block}
+.om-check circle{fill:none;stroke:#ff7a45;stroke-width:3;stroke-dasharray:145;stroke-dashoffset:145;animation:drawCircle .55s ease forwards}
+.om-check path{fill:none;stroke:#ff7a45;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:drawTick .35s .4s ease forwards}
+@keyframes drawCircle{to{stroke-dashoffset:0}}
+@keyframes drawTick{to{stroke-dashoffset:0}}
+.om-rows{display:flex;flex-direction:column;gap:8px;background:rgba(255,255,255,.72);border:1px solid rgba(190,150,105,.18);border-radius:16px;padding:12px 14px;margin-bottom:16px}
+.om-row{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:#9a8a76}
+.om-row b{font-size:13.5px;color:#2f2419;letter-spacing:.01em}
+.om-btn{width:100%;border:0;border-radius:14px;padding:13px;font-size:14px;font-weight:700;color:#fff;cursor:pointer;
+ background:linear-gradient(135deg,#ff8a3d,#ff5f6d);box-shadow:0 10px 22px -10px rgba(255,95,109,.7)}
+.om-btn:hover{filter:brightness(1.04)}
+.om-burst{position:absolute;top:32px;left:50%;width:0;height:0;pointer-events:none}
+.om-burst i{position:absolute;width:6px;height:6px;border-radius:2px;background:#ff8a3d;opacity:0;
+ transform:rotate(var(--a)) translateY(0);animation:burst .9s var(--d) ease-out forwards}
+.om-burst i:nth-child(3n){background:#ffd166}
+.om-burst i:nth-child(3n+1){background:#ff5f6d}
+.om-burst i:nth-child(4n){border-radius:50%}
+@keyframes burst{0%{opacity:1;transform:rotate(var(--a)) translateY(0) scale(1)}100%{opacity:0;transform:rotate(var(--a)) translateY(-64px) scale(.5)}}
+
+/*ui11-direct*/
+.cart-actions{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.cart-actions .cart-confirm{margin-top:0}
+.cart-clear{border:1px solid rgba(190,150,105,.35);background:rgba(255,255,255,.7);color:#8a6a4a;border-radius:14px;padding:11px;font-size:13px;font-weight:600;cursor:pointer}
+.cart-clear:hover{background:#fff;border-color:rgba(190,150,105,.6)}
+.cart-clear:disabled{opacity:.6;cursor:default}
+
+/*ui14-instant*/
+.cart-line.cart-pending{opacity:.55}
+.cart-line.cart-pending .cl-price{font-size:11px;font-weight:600;color:#b8ab96;letter-spacing:.04em;text-transform:uppercase}
+</style>
 </head>
 <body>
+<div class="blob b1"></div>
+<div class="blob b2"></div>
 <div id="gate">
   <div class="gate-card">
     <div class="hero">
       <div class="logo"><span class="mark">T</span> Twiggy Genie</div>
       <h1>Food ordering that <span>never breaks your rules</span></h1>
       <p>Tell Genie what you feel like eating. It searches real menus, respects your diet and allergies, and only places the order after you say yes.</p>
-      <ul class="bullets">
-        <li><i>1</i> Diet and allergen checks enforced on the server, not by the model</li>
-        <li><i>2</i> Delivery time estimated from prep plus real travel distance</li>
-        <li><i>3</i> Nothing above your budget or &#8377;2000 goes through without a second yes</li>
+      <ul class="points">
+        <li><b>&#10003;</b>Diet and allergen checks enforced on the server, not by the model</li>
+        <li><b>&#10003;</b>Delivery time from prep plus real travel distance</li>
+        <li><b>&#10003;</b>Nothing above your budget or &#8377;2000 goes through without a second yes</li>
       </ul>
+      <div class="dishes">
+        <div class="dish"><img src="/img/food1.jpg" alt="Biryani" /><span>Biryani</span></div>
+        <div class="dish"><img src="/img/food2.jpg" alt="Dosa" /><span>Dosa</span></div>
+        <div class="dish"><img src="/img/food3.jpg" alt="Kebab" /><span>Kebab</span></div>
+        <div class="dish"><img src="/img/food4.jpg" alt="Salad" /><span>Salad</span></div>
+      </div>
+      <div class="steps">
+        <div class="step"><i>1</i><span>Tell Genie what you feel like</span></div>
+        <div class="step"><i>2</i><span>It checks diet, allergens and budget</span></div>
+        <div class="step"><i>3</i><span>You say yes, then it orders</span></div>
+      </div>
     </div>
     <div class="signin">
       <h2>Start a session</h2>
-      <p class="sub">We create a private token for this session. Nothing is shared between users.</p>
+      <p class="sub">Sign in to your Twiggy account, or try a guest profile. Every cart and order stays on one user.</p>
       <div class="field">
-        <label for="diet">Diet</label>
-        <select id="diet">
-          <option value="veg">Vegetarian</option>
-          <option value="nonveg">Non-vegetarian</option>
-          <option value="jain">Jain</option>
-          <option value="eggetarian">Eggetarian</option>
-        </select>
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="username" placeholder="you@example.com" />
       </div>
       <div class="field">
-        <label for="city">City</label>
-        <select id="city">
-          <option value="hyderabad">Hyderabad</option>
-          <option value="bengaluru">Bengaluru</option>
-          <option value="mumbai">Mumbai</option>
-          <option value="delhi">Delhi</option>
-          <option value="chennai">Chennai</option>
-          <option value="pune">Pune</option>
-        </select>
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="at least 6 characters" />
       </div>
-      <div class="row">
+      <div class="field">
+        <label for="address">Delivery address</label>
+        <input id="address" placeholder="Flat 4, Banjara Hills, Hyderabad" />
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="diet">Diet</label>
+          <select id="diet">
+            <option value="veg">Vegetarian</option>
+            <option value="nonveg">Non-vegetarian</option>
+            <option value="jain">Jain</option>
+            <option value="eggetarian">Eggetarian</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="city">City</label>
+          <select id="city">
+            <option value="hyderabad">Hyderabad</option>
+            <option value="bengaluru">Bengaluru</option>
+            <option value="mumbai">Mumbai</option>
+            <option value="delhi">Delhi</option>
+            <option value="chennai">Chennai</option>
+            <option value="pune">Pune</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid2">
         <div class="field">
           <label for="allergens">Allergens</label>
           <input id="allergens" placeholder="peanuts, dairy" />
@@ -176,9 +432,36 @@
           <input id="budget" type="number" value="500" min="50" />
         </div>
       </div>
-      <button class="btn" id="start">Start session</button>
-      <p class="fine">Token scoped to this session &middot; expires in 24 hours</p>
+      <button class="btn" id="signup">Create account</button>
+      <div class="links">
+        <button id="login">Log in</button>
+        <button id="start">Continue as guest</button>
+      </div>
+      <p class="fine">Guest mode creates a throwaway profile. Accounts keep your cart and orders.</p>
       <p class="error hidden" id="gateError">Could not start a session. Is the server running?</p>
+    </div>
+  </div>
+</div>
+<div id="loginPage" class="hidden">
+  <div class="login-shell">
+    <div class="login-art">
+      <div class="logo"><span class="mark">T</span> Twiggy Genie</div>
+      <h2>Welcome back</h2>
+      <p>Your cart, your diet rules and your order history stay on this account.</p>
+      <ul class="login-list">
+        <li>Every dish checked against your allergens</li>
+        <li>Your budget enforced before checkout</li>
+        <li>Nothing ordered without your yes</li>
+      </ul>
+    </div>
+    <div class="login-form">
+      <h3>Sign in</h3>
+      <p class="sub">Use the email and password you signed up with.</p>
+      <div class="field"><label for="lemail">Email</label><input id="lemail" type="email" autocomplete="username" placeholder="you@example.com" /></div>
+      <div class="field"><label for="lpassword">Password</label><input id="lpassword" type="password" autocomplete="current-password" placeholder="your password" /></div>
+      <button class="btn" id="doLogin">Sign in</button>
+      <p class="error hidden" id="loginError"></p>
+      <button class="back" id="backToGate" type="button">Back to start</button>
     </div>
   </div>
 </div>
@@ -186,9 +469,23 @@
   <header>
     <div class="hleft">
       <div class="logo"><span class="mark">T</span> Twiggy Genie</div>
-      <div class="session" id="session"></div>
+      <div class="session" id="session" hidden></div>
     </div>
-    <button class="ghost" id="end">End session</button>
+    <div class="profile" id="profile">
+      <button class="profile-btn" id="profileBtn" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="pf-av" id="pfAv">T</span>
+        <span class="pf-txt"><b id="pfEmail">Guest session</b><span id="pfMeta"></span></span>
+        <span class="pf-caret" aria-hidden="true">&#9662;</span>
+      </button>
+      <div class="profile-menu hidden" id="profileMenu">
+        <div class="pm-head">
+          <span class="pf-av lg" id="pmAv">T</span>
+          <div class="pm-id"><b id="pmEmail">Guest session</b><span id="pmAddr"></span></div>
+        </div>
+        <div class="pm-rows" id="pmRows"></div>
+        <button class="pm-logout" id="logout">Log out</button>
+      </div>
+    </div>
   </header>
   <main>
     <section class="chat">
@@ -283,6 +580,111 @@ function addTool(name, args) {
   logEl.appendChild(el);
   scrollDown();
 }
+const DISH_PHOTOS = [ /*ui27-photos*/
+  [/biryani|pulao|handi|fried rice|jeera rice|rice/i, ['/img/food1.jpg', '/img/food1.jpg']],
+  [/dosa|uttapam|pesarattu/i, ['/img/dishes/dosa1.jpg', '/img/dishes/dosa1.jpg', '/img/food2.jpg']],
+  [/idli|vada|sambar|upma|pongal/i, ['/img/dishes/idli1.jpg', '/img/dishes/idli1.jpg', '/img/food2.jpg']],
+  [/salad|bowl|quinoa|raita|sprout|slaw/i, ['/img/dishes/salad1.jpg', '/img/dishes/sal2.jpg']],
+  [/paneer|palak|kofta/i, ['/img/dishes/paneer.jpg', '/img/dishes/pan2.jpg', '/img/food3.jpg']],
+  [/kebab|tikka|tandoori|chicken|mutton|grill|seekh|fish|egg/i, ['/img/food3.jpg', '/img/food3.jpg', '/img/food1.jpg']],
+  [/masala|curry|thali|combo|gravy/i, ['/img/dishes/pan2.jpg', '/img/dishes/pan2.jpg', '/img/food1.jpg']],
+  [/noodle|chowmein|manchurian|hakka|pasta/i, ['/img/food1.jpg', '/img/food1.jpg']],
+  [/pizza/i, ['/img/food3.jpg', '/img/food3.jpg']],
+  [/burger/i, ['/img/food1.jpg', '/img/food1.jpg']],
+  [/sandwich|wrap|roll|shawarma/i, ['/img/dishes/sandwich.jpg', '/img/food2.jpg']],
+  [/soup/i, ['/img/food2.jpg', '/img/food2.jpg']],
+  [/sweet|jamun|halwa|kheer|dessert|gulab/i, ['/img/food4.jpg', '/img/food4.jpg']],
+  [/lassi|juice|shake|drink|coffee|tea|soda|water/i, ['/img/food4.jpg', '/img/food4.jpg']],
+  [/naan|roti|paratha|bread|chapati/i, ['/img/food1.jpg', '/img/food1.jpg']],
+  [/chaat|puri|bhel|samosa|snack|pakora/i, ['/img/food3.jpg', '/img/food3.jpg']],
+]
+const DISH_FALLBACK = ['/img/food1.jpg', '/img/food2.jpg', '/img/dishes/sal2.jpg', '/img/dishes/pan2.jpg', '/img/food3.jpg', '/img/food4.jpg']
+function dishHash(text) { let h = 0; for (let i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) | 0; return Math.abs(h); }
+function dishPhoto(dish, used) {
+  const raw = dish.image || dish.image_url || dish.imageUrl || dish.photo || dish.thumbnail;
+  if (raw && /^(https?:|\/)/.test(raw)) return raw;
+  const hay = String(dish.name || '');
+  for (let i = 0; i < DISH_PHOTOS.length; i++) {
+    if (DISH_PHOTOS[i][0].test(hay)) {
+      const list = DISH_PHOTOS[i][1];
+      const key = 'c' + i;
+      const n = used[key] || 0;
+      used[key] = n + 1;
+      return list[n % list.length];
+    }
+  }
+  const n = used.f || 0;
+  used.f = n + 1;
+  return DISH_FALLBACK[n % DISH_FALLBACK.length];
+}
+function pickDishes(result) {
+  const out = [];
+  const seen = new Set();
+  (function walk(value, depth) {
+    if (!value || typeof value !== 'object' || depth > 4) return;
+    if (Array.isArray(value)) { value.forEach(function (v) { walk(v, depth + 1); }); return; }
+    const named = value.name || (value.dish && value.dish.name);
+    if (named && (value.price !== undefined || value.restaurant || value.restaurant_name || value.restaurantName)) {
+      if (!seen.has(named)) { seen.add(named); out.push(value); }
+      return;
+    }
+    Object.keys(value).forEach(function (k) { walk(value[k], depth + 1); });
+  })(result, 0);
+  return out.slice(0, 8);
+}
+function normaliseDish(item) {
+  const d = (item.dish && typeof item.dish === 'object') ? item.dish : item;
+  const spice = d.spice_level !== undefined ? d.spice_level : (d.spiceLevel !== undefined ? d.spiceLevel : (item.spice_level !== undefined ? item.spice_level : item.spiceLevel));
+  const eta = d.eta_minutes !== undefined ? d.eta_minutes : (d.eta !== undefined ? d.eta : (item.eta_minutes !== undefined ? item.eta_minutes : item.eta));
+  const allergens = d.allergens || item.allergens || [];
+  return {
+    id: d.id || d.dish_id || d.dishId || item.dish_id || item.dishId || item.id || '',
+    name: d.name || item.name || 'Dish',
+    restaurant: item.restaurant_name || item.restaurantName || item.restaurant || d.restaurant_name || d.restaurant || '',
+    price: Number(d.price !== undefined ? d.price : item.price) || 0,
+    spice: (spice === null || spice === undefined) ? null : spice,
+    eta: (eta === null || eta === undefined) ? null : eta,
+    allergens: Array.isArray(allergens) ? allergens : [],
+    image: d.image || d.image_url || d.imageUrl || item.image || item.image_url || item.imageUrl || '',
+  };
+}
+function renderDishes(result, bubble) {
+  const items = pickDishes(result).map(normaliseDish).filter(function (d) { return d.name !== 'Dish'; });
+  if (!items.length) return false;
+  const wrap = document.createElement('div');
+  wrap.className = 'dish-grid';
+  const used = {};
+  items.forEach(function (d) {
+    const card = document.createElement('article');
+    card.className = 'dish-card';
+    const price = d.price ? rupees(d.price) : '';
+    const chips = [];
+    if (d.spice !== null) chips.push('Spice ' + d.spice + '/3');
+    if (d.eta !== null) chips.push(d.eta + ' min');
+    chips.push(d.allergens.length ? d.allergens.join(', ') : 'No allergens');
+    card.innerHTML =
+      '<div class="dc-photo"><img src="' + dishPhoto(d, used) + '" alt="' + escapeHtml(d.name) + '" loading="lazy" /></div>' +
+      '<div class="dc-body">' +
+        '<div class="dc-head"><h4>' + escapeHtml(d.name) + '</h4>' + (price ? '<span class="dc-price">' + price + '</span>' : '') + '</div>' +
+        (d.restaurant ? '<div class="dc-rest">' + escapeHtml(d.restaurant) + '</div>' : '') +
+        '<div class="dc-chips">' + chips.map(function (c) { return '<span>' + escapeHtml(c) + '</span>'; }).join('') + '</div>' +
+      '</div>' +
+      '<button class="dc-add" type="button">Add</button>';
+    card.querySelector('.dc-add').addEventListener('click', function () {
+      addDishDirect(d, card.querySelector('.dc-add'));
+      card.querySelector('.dc-add').classList.add('added');
+      card.querySelector('.dc-add').disabled = true;
+      card.querySelector('.dc-add').textContent = 'Added';
+      setTimeout(function () { var b = card.querySelector('.dc-add'); if (b) { b.classList.remove('added'); b.textContent = 'Add'; } }, 1600);
+    });
+    wrap.appendChild(card);
+  });
+  const turn = bubble.closest('.turn');
+  const host = turn && turn.parentNode ? turn.parentNode : logEl;
+  host.insertBefore(wrap, turn ? turn.nextSibling : null);
+  scrollDown();
+  return true;
+}
 function renderCart(payload) {
   const data = payload && payload.data ? payload.data : payload;
   const items = data && (data.items || (data.cart && data.cart.items));
@@ -331,40 +733,121 @@ function chip(text, brand) {
   el.textContent = text;
   return el;
 }
-async function start() {
-  const profile = {
+function readProfile() {
+  return {
     diet: document.getElementById('diet').value,
     city: document.getElementById('city').value,
     allergens: document.getElementById('allergens').value.split(',').map((s) => s.trim()).filter(Boolean),
     budget: Number(document.getElementById('budget').value) || 500,
   };
+}
+function enterSession(token, profile) {
+  try { localStorage.setItem('twiggy-session', JSON.stringify({ token: token, profile: profile })); } catch (e) {}
+  state.token = token;
+  state.profile = profile;
+  gate.classList.add('hidden');
+  app.classList.remove('hidden');
+  sessionEl.innerHTML = '';
+  const email = profile.email || 'Guest session';
+  const bits = [profile.diet, profile.city, rupees(profile.budget)];
+  if (profile.allergens && profile.allergens.length) bits.push('no ' + profile.allergens.join(', '));
+  const initial = email.charAt(0).toUpperCase();
+  document.getElementById('pfAv').textContent = initial;
+  document.getElementById('pmAv').textContent = initial;
+  const at = email.indexOf('@');
+  const displayName = at > 0 ? email.slice(0, at).replace(/[._-]+/g, ' ').replace(/(^|\s)\S/g, function (c) { return c.toUpperCase(); }) : email;
+  document.getElementById('pfEmail').textContent = displayName;
+  document.getElementById('pfMeta').textContent = at > 0 ? email : (bits.filter(Boolean).join(' · ') || 'Guest');
+  document.getElementById('pmEmail').textContent = displayName;
+  document.getElementById('pmAddr').textContent = (at > 0 ? email + ' · ' : '') + (profile.address || 'No address saved');
+  const rows = [
+    ['Diet', profile.diet || '—'],
+    ['City', profile.city || '—'],
+    ['Budget', rupees(profile.budget)],
+    ['Allergens', profile.allergens && profile.allergens.length ? profile.allergens.join(', ') : 'None'],
+  ];
+  document.getElementById('pmRows').innerHTML = rows.map(function (r) {
+    return '<div class="pm-row"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>';
+  }).join('');
+  document.getElementById('profileMenu').classList.add('hidden');
+  document.getElementById('loginPage').classList.add('hidden');
+  addTurn('bot', "Hi, I'm Genie. Tell me what you feel like eating and I'll find it, check it against your diet and allergies, and place the order once you confirm.");
+  inputEl.focus();
+}
+function showGateError(message) {
+  const el = document.getElementById('gateError');
+  el.textContent = message;
+  el.classList.remove('hidden');
+}
+async function authCall(path, body) {
+  const res = await fetch(path, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'request_failed');
+  return data;
+}
+async function createAccount() {
+  const profile = readProfile();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const address = document.getElementById('address').value.trim();
+  if (!email || !password || !address) return showGateError('Create account needs an email, a password and an address.');
+  if (password.length < 6) return showGateError('Password needs at least 6 characters.');
+  try {
+    const data = await authCall('/api/auth/signup', Object.assign({ email, password, address }, profile));
+    enterSession(data.token, Object.assign({}, profile, { address: data.user.address, email: data.user.email }));
+  } catch (error) {
+    showGateError(error.message === 'email_taken' ? 'That email already has an account. Use Log in.' : 'Sign up failed: ' + (error && error.message ? error.message : 'network error'));
+  }
+}
+function showLoginError(message) {
+  const el = document.getElementById('loginError');
+  if (!message) { el.textContent = ''; el.classList.add('hidden'); return; }
+  el.textContent = message;
+  el.classList.remove('hidden');
+}
+function openLogin() {
+  document.getElementById('loginPage').classList.remove('hidden');
+  gate.classList.add('hidden');
+  showLoginError('');
+  document.getElementById('lemail').value = document.getElementById('email').value.trim();
+  setTimeout(function () { document.getElementById('lemail').focus(); }, 60);
+}
+function closeLogin() {
+  document.getElementById('loginPage').classList.add('hidden');
+  gate.classList.remove('hidden');
+}
+async function login() {
+  const email = document.getElementById('lemail').value.trim();
+  const password = document.getElementById('lpassword').value;
+  if (!email || !password) return showLoginError('Type your email and password to sign in.');
+  try {
+    const data = await authCall('/api/auth/login', { email, password });
+    const u = data.user;
+    enterSession(data.token, { diet: u.diet, city: u.city, allergens: u.allergens || [], budget: u.budget || 500, address: u.address, email: u.email });
+  } catch (error) {
+    showLoginError(error.message === 'invalid_credentials' ? 'Wrong email or password.' : 'Log in failed: ' + (error && error.message ? error.message : 'network error'));
+  }
+}
+async function start() {
+  const profile = readProfile();
   const btn = document.getElementById('start');
   btn.disabled = true;
   try {
-    const res = await fetch('/api/eval/token', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(profile),
-    });
-    if (!res.ok) throw new Error('token ' + res.status);
-    const data = await res.json();
+    const data = await authCall('/api/eval/token', profile);
     state.token = data.token;
     state.profile = profile;
-    gate.classList.add('hidden');
-    app.classList.remove('hidden');
-    sessionEl.innerHTML = '';
-    sessionEl.appendChild(chip(profile.diet, true));
-    sessionEl.appendChild(chip(profile.city));
-    sessionEl.appendChild(chip(rupees(profile.budget)));
-    if (profile.allergens.length) sessionEl.appendChild(chip('no ' + profile.allergens.join(', ')));
-    addTurn('bot', "Hi, I'm Genie. Tell me what you feel like eating and I'll find it, check it against your diet and allergies, and place the order once you confirm.");
-    inputEl.focus();
+    enterSession(data.token, profile);
   } catch (error) {
-    gateError.classList.remove('hidden');
+    showGateError('Could not start a session. Is the server running?');
     btn.disabled = false;
   }
 }
 function endSession() {
+  try { localStorage.removeItem('twiggy-session'); } catch (e) {}
   if (trackTimer) { clearInterval(trackTimer); trackTimer = null; }
   state.token = null;
   state.messages = [];
@@ -374,7 +857,8 @@ function endSession() {
   noteEl.textContent = '';
   sessionEl.innerHTML = '';
   document.getElementById('start').disabled = false;
-  gateError.classList.add('hidden');
+  document.getElementById('signup').disabled = false;
+  document.getElementById('gateError').classList.add('hidden');
   app.classList.add('hidden');
   gate.classList.remove('hidden');
 }
@@ -390,13 +874,26 @@ async function send(textArg) {
   const bubble = addTurn('bot', '');
   bubble.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
   let reply = '';
+  let cardsShown = false;
   try {
-    const res = await fetch('/api/genie/chat', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + state.token },
-      body: JSON.stringify({ messages: state.messages }),
-    });
-    if (!res.ok || !res.body) throw new Error('chat failed');
+    let res = null;
+    let lastStatus = 0;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      res = await fetch('/api/genie/chat', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: 'Bearer ' + state.token },
+        body: JSON.stringify({ messages: state.messages }),
+      });
+      lastStatus = res.status;
+      if (res.ok) break;
+      if (res.status === 429 || res.status === 503 || res.status >= 500) {
+        bubble.innerHTML = renderMarkdown(attempt === 0 ? 'Genie is busy for a second, trying again...' : 'Still trying...');
+        await new Promise(function (r) { setTimeout(r, 900 + attempt * 1200); });
+        continue;
+      }
+      break;
+    }
+    if (!res || !res.ok || !res.body) throw new Error(lastStatus === 503 || lastStatus === 429 ? 'busy' : 'chat failed');
     const reader = res.body.getReader();
     const decoder = new TextDecoder();
     let buffer = '';
@@ -418,9 +915,10 @@ async function send(textArg) {
         } else if (event.type === 'tool_call') {
           addTool(event.name, event.args);
         } else if (event.type === 'tool_result') {
+          if (/search/.test(event.name || '')) cardsShown = renderDishes(event.result, bubble) || cardsShown;
           if (event.name === 'view_cart' || event.name === 'add_to_cart') renderCart(event.result);
-          if (event.name === 'preview_order') noteEl.textContent = 'Preview ready. Confirm to place it.';
-          if (event.name === 'place_order') { noteEl.textContent = 'Order placed.'; renderOrder(event.result); }
+          if (event.name === 'preview_order') { noteEl.textContent = 'Preview ready. Confirm to place it.'; renderPreview(event.result); var cb = document.getElementById('confirmOrder'); if (cb) { cb.disabled = false; cb.textContent = 'Confirm order'; cb.classList.add('ready'); } }
+          if (event.name === 'place_order') { noteEl.textContent = 'Order placed.'; renderOrder(event.result); showOrderModal(event.result); }
           if (event.name === 'track_order') renderOrder(event.result);
         } else if (event.type === 'error') {
           bubble.innerHTML = renderMarkdown(reply || ('Something went wrong: ' + event.message));
@@ -428,20 +926,1151 @@ async function send(textArg) {
       }
     }
   } catch (error) {
-    bubble.innerHTML = renderMarkdown(reply || 'Something went wrong. Is the server still running?');
+    bubble.innerHTML = renderMarkdown(reply || (String(error && error.message) === 'busy' ? 'The AI provider is overloaded right now (503). Give it a minute and hit Send again. Your cart is safe.' : 'Something went wrong. Is the server still running?'));
+  }
+  if (cardsShown && reply) {
+    const lines = reply.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+    const lead = lines[0] || '';
+    const last = lines.length > 1 ? lines[lines.length - 1] : '';
+    const keep = /\?$/.test(last) ? lead + '\n\n' + last : lead;
+    bubble.innerHTML = renderMarkdown(keep);
   }
   if (reply) state.messages.push({ role: 'assistant', content: reply });
   state.busy = false;
   sendEl.disabled = false;
   inputEl.focus();
 }
+(async function restore() {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem('twiggy-session') || 'null'); } catch (e) {}
+  if (!saved || !saved.token || !saved.profile) return;
+  let keep = true;
+  try {
+    const res = await fetch('/api/auth/me', { headers: { authorization: 'Bearer ' + saved.token } });
+    if (res.status === 401 || res.status === 403) keep = false;
+    else if (res.ok) {
+      const data = await res.json();
+      const u = data.user || data;
+      if (u && u.email) saved.profile = Object.assign({}, saved.profile, {
+        email: u.email, diet: u.diet || saved.profile.diet, city: u.city || saved.profile.city,
+        budget: u.budget || saved.profile.budget, allergens: u.allergens || saved.profile.allergens,
+        address: u.address || saved.profile.address,
+      });
+    }
+  } catch (error) {}
+  if (keep) enterSession(saved.token, saved.profile);
+  else { try { localStorage.removeItem('twiggy-session'); } catch (e) {} }
+})();
 document.getElementById('start').addEventListener('click', start);
-document.getElementById('end').addEventListener('click', endSession);
+document.getElementById('signup').addEventListener('click', createAccount);
+document.getElementById('login').addEventListener('click', openLogin);
+document.getElementById('doLogin').addEventListener('click', login);
+document.getElementById('backToGate').addEventListener('click', closeLogin);
+document.getElementById('lpassword').addEventListener('keydown', function (event) { if (event.key === 'Enter') login(); });
+document.getElementById('profileBtn').addEventListener('click', function (event) {
+  event.stopPropagation();
+  const menu = document.getElementById('profileMenu');
+  menu.classList.toggle('hidden');
+  document.getElementById('profileBtn').setAttribute('aria-expanded', menu.classList.contains('hidden') ? 'false' : 'true');
+});
+document.addEventListener('click', function (event) {
+  const menu = document.getElementById('profileMenu');
+  const btn = document.getElementById('profileBtn');
+  if (!menu.classList.contains('hidden') && !menu.contains(event.target) && !btn.contains(event.target)) {
+    menu.classList.add('hidden');
+    btn.setAttribute('aria-expanded', 'false');
+  }
+});
+document.getElementById('logout').addEventListener('click', endSession);
 sendEl.addEventListener('click', () => send());
 inputEl.addEventListener('keydown', (event) => { if (event.key === 'Enter') send(); });
 suggestEl.querySelectorAll('button').forEach((btn) => {
   btn.addEventListener('click', () => send(btn.textContent));
 });
+</script>
+
+<script>
+/*ui8-cart*/
+renderCart = function (payload) {
+  const data = payload && payload.data ? payload.data : payload;
+  const items = data && (data.items || (data.cart && data.cart.items));
+  if (!Array.isArray(items) || items.length === 0) {
+    cartEl.innerHTML = '<div class="cart-empty"><span>\uD83D\uDED2</span>Your cart is empty<p>Tap Add on any dish to start your order.</p></div>';
+    return;
+  }
+  let total = 0;
+  let count = 0;
+  const rows = items.map(function (item) {
+    const qty = Number(item.quantity == null ? 1 : item.quantity);
+    const unit = Number(item.price != null ? item.price : (item.dish && item.dish.price) || 0);
+    total += unit * qty;
+    count += qty;
+    const name = item.name || (item.dish && item.dish.name) || 'Item';
+    const rest = item.restaurant || (item.dish && item.dish.restaurant) || '';
+    return '<div class="cart-line">' +
+      '<div class="cl-qty">' + qty + '</div>' +
+      '<div class="cl-body"><div class="cl-name">' + escapeHtml(name) + '</div>' +
+        (rest ? '<div class="cl-rest">' + escapeHtml(rest) + '</div>' : '') + '</div>' +
+      '<div class="cl-price">' + rupees(unit * qty) + '</div>' +
+    '</div>';
+  });
+  const shown = data.total != null ? data.total : (data.cart && data.cart.total != null ? data.cart.total : total);
+  cartEl.innerHTML =
+    '<div class="cart-head"><span>' + count + (count === 1 ? ' item' : ' items') + '</span><span>Fresh</span></div>' +
+    rows.join('') +
+    '<div class="cart-total"><span>Total</span><span>' + rupees(shown) + '</span></div>' +
+    '<button class="cart-confirm" type="button" id="confirmOrder">Confirm order</button>';
+  const btn = document.getElementById('confirmOrder');
+  if (btn) {
+    btn.addEventListener('click', function () {
+      btn.disabled = true;
+      btn.textContent = 'Placing order...';
+      send('confirm order');
+      setTimeout(function () {
+        var b = document.getElementById('confirmOrder');
+        if (b) { b.disabled = false; b.textContent = 'Confirm order'; }
+      }, 12000);
+    });
+  }
+};
+function showOrderModal(payload) {
+  const data = payload && payload.data ? payload.data : payload;
+  const order = (data && (data.order || data)) || {};
+  const id = order.id || order.order_id || order.orderId || '';
+  const total = order.total != null ? order.total : (order.order_total != null ? order.order_total : order.subtotal);
+  const eta = order.eta_minutes != null ? order.eta_minutes : (order.eta != null ? order.eta : null);
+  const old = document.getElementById('orderModal');
+  if (old) old.remove();
+  const el = document.createElement('div');
+  el.className = 'om-backdrop';
+  el.id = 'orderModal';
+  let burst = '';
+  for (let i = 0; i < 14; i++) burst += '<i style="--a:' + (i * 26) + 'deg;--d:' + (0.15 + i * 0.035).toFixed(2) + 's"></i>';
+  el.innerHTML =
+    '<div class="om-card">' +
+      '<div class="om-burst">' + burst + '</div>' +
+      '<div class="om-check"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15 27l7 7 15-16"/></svg></div>' +
+      '<h2>Order confirmed</h2>' +
+      '<p class="om-sub">The kitchen has your order.</p>' +
+      '<div class="om-rows">' +
+        (id ? '<div class="om-row"><span>Order</span><b>#' + escapeHtml(String(id).slice(0, 8)).toUpperCase() + '</b></div>' : '') +
+        (total != null ? '<div class="om-row"><span>Total paid</span><b>' + rupees(total) + '</b></div>' : '') +
+        (eta != null ? '<div class="om-row"><span>Arrives in</span><b>' + escapeHtml(String(eta)) + ' min</b></div>' : '') +
+      '</div>' +
+      '<button class="om-btn" type="button">Track my order</button>' +
+    '</div>';
+  document.body.appendChild(el);
+  requestAnimationFrame(function () { el.classList.add('in'); });
+  let gone = false;
+  function close() {
+    if (gone) return;
+    gone = true;
+    el.classList.remove('in');
+    setTimeout(function () { el.remove(); }, 280);
+  }
+  el.querySelector('.om-btn').addEventListener('click', function () {
+    close();
+    const panel = orderEl.closest('.panel') || orderEl;
+    if (panel.scrollIntoView) panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  el.addEventListener('click', function (e) { if (e.target === el) close(); });
+  setTimeout(close, 9000);
+}
+</script>
+
+<script>
+/*ui9-parse*/
+function tgParse(p) {
+  var v = p;
+  if (typeof v === 'string') { try { v = JSON.parse(v); } catch (e) { return null; } }
+  for (var i = 0; i < 3; i++) {
+    if (v && typeof v === 'object' && !Array.isArray(v) && v.result && typeof v.result === 'object') {
+      var r = v.result;
+      var hasOwn = v.items || v.cart || v.lines || v.order || v.orderId || v.id;
+      if (!hasOwn) v = r; else break;
+    } else break;
+  }
+  return v;
+}
+function tgNum(x) { var n = Number(x); return isFinite(n) ? n : null; }
+function tgName(o) {
+  if (!o || typeof o !== 'object') return '';
+  return o.name || o.title || o.dishName || o.dish_name || o.itemName || o.label ||
+    (o.dish && (o.dish.name || o.dish.title)) || (o.item && (o.item.name || o.item.title)) || '';
+}
+function tgRest(o) {
+  if (!o || typeof o !== 'object') return '';
+  return o.restaurant || o.restaurantName || o.restaurant_name || o.vendor || o.kitchen ||
+    (o.dish && (o.dish.restaurant || o.dish.restaurantName)) || '';
+}
+function tgPrice(o) {
+  if (!o || typeof o !== 'object') return null;
+  var c = [o.price, o.unitPrice, o.unit_price, o.priceAtBooking, o.amount, o.cost, o.rate];
+  if (o.dish) c = c.concat([o.dish.price, o.dish.unitPrice, o.dish.amount]);
+  for (var i = 0; i < c.length; i++) { var n = tgNum(c[i]); if (n !== null) return n; }
+  return null;
+}
+function tgQty(o) {
+  if (!o || typeof o !== 'object') return 1;
+  var c = [o.quantity, o.qty, o.count, o.units, o.numberOfItems, o.qtyValue];
+  for (var i = 0; i < c.length; i++) { var n = tgNum(c[i]); if (n !== null && n > 0) return n; }
+  return 1;
+}
+function tgScoreArray(arr) {
+  var score = 0;
+  for (var i = 0; i < arr.length; i++) {
+    var o = arr[i];
+    if (!o || typeof o !== 'object' || Array.isArray(o)) return -1;
+    var s = 0;
+    if (tgName(o)) s += 3;
+    if (tgPrice(o) !== null) s += 3;
+    if (o.quantity != null || o.qty != null) s += 1;
+    if (o.dish || o.dishId || o.dish_id || o.itemId) s += 1;
+    if (s === 0) return -1;
+    score += s;
+  }
+  return score;
+}
+function tgFindItems(root) {
+  var best = null, bestScore = 1;
+  (function walk(node, depth) {
+    if (!node || typeof node !== 'object' || depth > 7) return;
+    if (Array.isArray(node)) {
+      if (node.length) { var sc = tgScoreArray(node); if (sc > bestScore) { bestScore = sc; best = node; } }
+      for (var i = 0; i < node.length && i < 40; i++) walk(node[i], depth + 1);
+      return;
+    }
+    var keys = Object.keys(node);
+    for (var k = 0; k < keys.length; k++) walk(node[keys[k]], depth + 1);
+  })(root, 0);
+  return best;
+}
+function tgFindNumber(root, skip) {
+  var keys = ['total', 'grandTotal', 'grand_total', 'totalAmount', 'total_amount', 'totalPrice', 'total_price', 'subtotal', 'subTotal', 'payable', 'orderTotal', 'amount'];
+  var found = null;
+  (function walk(node, depth) {
+    if (found !== null || !node || typeof node !== 'object' || depth > 7) return;
+    if (Array.isArray(node)) { if (node === skip) return; for (var i = 0; i < node.length; i++) walk(node[i], depth + 1); return; }
+    for (var i = 0; i < keys.length; i++) { var n = tgNum(node[keys[i]]); if (n !== null) { found = n; return; } }
+    var ks = Object.keys(node);
+    for (var j = 0; j < ks.length; j++) walk(node[ks[j]], depth + 1);
+  })(root, 0);
+  return found;
+}
+function tgCartModel(payload) {
+  var data = tgParse(payload);
+  if (!data || typeof data !== 'object') return null;
+  var items = tgFindItems(data);
+  if (!items) return null;
+  var total = tgFindNumber(data, items);
+  return { items: items, total: total };
+}
+function tgRenderCart(items, total) {
+  if (!Array.isArray(items) || items.length === 0) {
+    cartEl.innerHTML = '<div class="cart-empty"><span>\uD83D\uDED2</span>Your cart is empty<p>Tap Add on any dish to start your order.</p></div>';
+    return;
+  }
+  var sum = 0, count = 0;
+  var rows = items.map(function (item) {
+    var qty = tgQty(item);
+    var unit = tgPrice(item);
+    if (unit === null) unit = 0;
+    sum += unit * qty;
+    count += qty;
+    var name = tgName(item) || 'Dish';
+    var rest = tgRest(item);
+    return '<div class="cart-line">' +
+      '<div class="cl-qty">' + qty + '</div>' +
+      '<div class="cl-body"><div class="cl-name">' + escapeHtml(String(name)) + '</div>' +
+        (rest ? '<div class="cl-rest">' + escapeHtml(String(rest)) + '</div>' : '') + '</div>' +
+      '<div class="cl-price">' + rupees(unit * qty) + '</div>' +
+    '</div>';
+  });
+  var shown = (total !== null && total !== undefined) ? total : sum;
+  cartEl.innerHTML =
+    '<div class="cart-head"><span>' + count + (count === 1 ? ' item' : ' items') + '</span><span>Fresh</span></div>' +
+    rows.join('') +
+    '<div class="cart-total"><span>Total</span><span>' + rupees(shown) + '</span></div>' +
+    '<button class="cart-confirm" type="button" id="confirmOrder">Confirm order</button>';
+  document.querySelectorAll('.dc-add').forEach(function (b) { b.disabled = false; b.classList.remove('added'); b.textContent = 'Add'; });
+  var btn = document.getElementById('confirmOrder');
+  if (btn) {
+    btn.addEventListener('click', function () {
+      btn.disabled = true;
+      btn.textContent = 'Placing order...';
+      send('confirm order');
+      setTimeout(function () {
+        var b = document.getElementById('confirmOrder');
+        if (b) { b.disabled = false; b.textContent = 'Confirm order'; }
+      }, 12000);
+    });
+  }
+}
+function tgFetchCart() {
+  if (!state.token) return;
+  fetch('/api/cart', { headers: { authorization: 'Bearer ' + state.token } })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { if (j) { var m = tgCartModel(j); if (m) tgRenderCart(m.items, m.total); } })
+    .catch(function () {});
+}
+renderCart = function (payload) {
+  var m = tgCartModel(payload);
+  if (!m) { tgFetchCart(); return; }
+  tgRenderCart(m.items, m.total);
+};
+function tgFindOrder(payload) {
+  var data = tgParse(payload);
+  if (!data || typeof data !== 'object') return null;
+  var items = tgFindItems(data);
+  var best = null;
+  (function walk(node, depth) {
+    if (best || !node || typeof node !== 'object' || depth > 7) return;
+    if (Array.isArray(node)) { if (node === items) return; for (var i = 0; i < node.length; i++) walk(node[i], depth + 1); return; }
+    var id = node.id || node.orderId || node.order_id || node.orderNumber || node.order_number || node.reference;
+    var status = node.status || node.state;
+    var total = node.total != null ? node.total : (node.totalAmount != null ? node.totalAmount : node.orderTotal);
+    if (id && (status || total != null)) { best = { id: String(id), status: status ? String(status) : '', total: total, eta: node.eta_minutes != null ? node.eta_minutes : (node.eta != null ? node.eta : null) }; return; }
+    var ks = Object.keys(node);
+    for (var j = 0; j < ks.length; j++) walk(node[ks[j]], depth + 1);
+  })(data, 0);
+  if (!best) {
+    var t = tgFindNumber(data, items);
+    var anyId = data.orderId || data.order_id || data.id || (data.order && (data.order.id || data.order.orderId));
+    if (anyId) best = { id: String(anyId), status: '', total: t, eta: null };
+  }
+  return best;
+}
+renderPreview = function (payload) {
+  var m = tgCartModel(payload);
+  var ord = tgFindOrder(payload);
+  var total = m && m.total != null ? m.total : (ord && ord.total != null ? ord.total : null);
+  var count = m && m.items ? m.items.reduce(function (n, i) { return n + tgQty(i); }, 0) : null;
+  var rows = [];
+  rows.push('<div class="line"><span>Status</span><span class="pill ok">ready to confirm</span></div>');
+  if (count !== null) rows.push('<div class="line"><span>Items</span><span>' + count + '</span></div>');
+  if (total != null) rows.push('<div class="total"><span>Total</span><span>' + rupees(total) + '</span></div>');
+  orderEl.innerHTML = rows.join('');
+  if (m && m.items) tgRenderCart(m.items, m.total);
+};
+function showOrderModal(payload) {
+  var ord = tgFindOrder(payload);
+  var m = tgCartModel(payload);
+  var id = ord ? ord.id : '';
+  var total = ord && ord.total != null ? ord.total : (m && m.total != null ? m.total : null);
+  var eta = ord && ord.eta != null ? ord.eta : null;
+  if (m && m.items) tgRenderCart(m.items, m.total);
+  var old = document.getElementById('orderModal');
+  if (old) old.remove();
+  var el = document.createElement('div');
+  el.className = 'om-backdrop';
+  el.id = 'orderModal';
+  var burst = '';
+  for (var i = 0; i < 14; i++) burst += '<i style="--a:' + (i * 26) + 'deg;--d:' + (0.15 + i * 0.035).toFixed(2) + 's"></i>';
+  el.innerHTML =
+    '<div class="om-card">' +
+      '<div class="om-burst">' + burst + '</div>' +
+      '<div class="om-check"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15 27l7 7 15-16"/></svg></div>' +
+      '<h2>Order confirmed</h2>' +
+      '<p class="om-sub">The kitchen has your order.</p>' +
+      '<div class="om-rows">' +
+        (id ? '<div class="om-row"><span>Order</span><b>#' + escapeHtml(String(id).slice(0, 8)).toUpperCase() + '</b></div>' : '') +
+        (total != null ? '<div class="om-row"><span>Total paid</span><b>' + rupees(total) + '</b></div>' : '') +
+        (eta != null ? '<div class="om-row"><span>Arrives in</span><b>' + escapeHtml(String(eta)) + ' min</b></div>' : '') +
+      '</div>' +
+      '<button class="om-btn" type="button">Track my order</button>' +
+    '</div>';
+  document.body.appendChild(el);
+  requestAnimationFrame(function () { el.classList.add('in'); });
+  var gone = false;
+  function close() {
+    if (gone) return;
+    gone = true;
+    el.classList.remove('in');
+    setTimeout(function () { el.remove(); }, 280);
+  }
+  el.querySelector('.om-btn').addEventListener('click', function () {
+    close();
+    var panel = orderEl.closest('.panel') || orderEl;
+    if (panel.scrollIntoView) panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  el.addEventListener('click', function (e) { if (e.target === el) close(); });
+  setTimeout(close, 9000);
+}
+</script>
+<script>/*ui10-retry*/</script>
+
+<script>
+/*ui11-direct*/
+function tgApi(method, url, body) {
+  return fetch(url, {
+    method: method,
+    headers: { 'content-type': 'application/json', authorization: 'Bearer ' + state.token },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+}
+function tgCartModelFrom(payload) { return tgCartModel(payload); }
+async function tgRefreshCart() {
+  try {
+    const r = await tgApi('GET', '/api/cart');
+    if (!r.ok) return false;
+    const m = tgCartModelFrom(await r.json());
+    if (m) { tgRenderCart(m.items, m.total); return true; }
+  } catch (e) {}
+  return false;
+}
+async function addDishDirect(d, btn) {
+  if (!btn || btn.disabled) return;
+  btn.disabled = true;
+  btn.textContent = 'Adding';
+  let ok = false;
+  if (d && d.id) {
+    const bodies = [{ dish_id: d.id, quantity: 1 }, { dishId: d.id, quantity: 1 }];
+    for (let i = 0; i < bodies.length && !ok; i++) {
+      try { const r = await tgApi('POST', '/api/cart/add', bodies[i]); if (r.ok) ok = true; } catch (e) {}
+    }
+  }
+  if (ok) {
+    btn.classList.add('added');
+    btn.textContent = 'Added';
+    await tgRefreshCart();
+    setTimeout(function () { btn.classList.remove('added'); btn.textContent = 'Add'; btn.disabled = false; }, 1200);
+    return;
+  }
+  btn.disabled = false;
+  btn.textContent = 'Add';
+  send('add ' + d.name + (d.restaurant ? ' from ' + d.restaurant : '') + ' to my cart');
+}
+async function placeOrderDirect(btn) {
+  btn.disabled = true;
+  btn.textContent = 'Placing order...';
+  try { await tgApi('POST', '/api/order/preview', {}); } catch (e) {}
+  let res = null, payload = null;
+  const bodies = [{}, { confirm: true }];
+  for (let i = 0; i < bodies.length && !res; i++) {
+    try {
+      const r = await tgApi('POST', '/api/order/place', bodies[i]);
+      if (r.ok) { res = r; try { payload = await r.json(); } catch (e) { payload = null; } }
+    } catch (e) {}
+  }
+  if (res) {
+    showOrderModal(payload || {});
+    tgRefreshCart();
+    return;
+  }
+  btn.disabled = false;
+  btn.textContent = 'Confirm order';
+  send('confirm order');
+}
+async function clearCartDirect(btn) {
+  btn.disabled = true;
+  btn.textContent = 'Clearing...';
+  const tries = [['DELETE', '/api/cart', null], ['POST', '/api/cart/clear', {}], ['POST', '/api/cart/empty', {}], ['POST', '/api/cart/reset', {}]];
+  let ok = false;
+  for (let i = 0; i < tries.length && !ok; i++) {
+    try { const r = await tgApi(tries[i][0], tries[i][1], tries[i][2]); if (r.ok) ok = true; } catch (e) {}
+  }
+  if (ok) { await tgRefreshCart(); return; }
+  btn.disabled = false;
+  btn.textContent = 'Clear cart';
+  send('clear my cart');
+}
+renderCart = function (payload) {
+  var m = tgCartModel(payload);
+  if (!m) { tgRefreshCart(); return; }
+  tgRenderCart(m.items, m.total);
+};
+tgRenderCart = (function (orig) {
+  return function (items, total) {
+    orig(items, total);
+    var btn = document.getElementById('confirmOrder');
+    if (!btn) return;
+    var holder = document.createElement('div');
+    holder.className = 'cart-actions';
+    btn.parentNode.insertBefore(holder, btn);
+    holder.appendChild(btn);
+    var clear = document.createElement('button');
+    clear.type = 'button';
+    clear.className = 'cart-clear';
+    clear.textContent = 'Clear cart';
+    holder.appendChild(clear);
+    clear.addEventListener('click', function () { clearCartDirect(clear); });
+    var fresh = btn.cloneNode(true);
+    btn.parentNode.replaceChild(fresh, btn);
+    fresh.addEventListener('click', function () { placeOrderDirect(fresh); });
+  };
+})(tgRenderCart);
+</script>
+
+<script>
+/*ui13-fastclear*/
+tgRefreshCart = async function () {
+  for (var attempt = 0; attempt < 3; attempt++) {
+    try {
+      var r = await tgFetchTimed('GET', '/api/cart', null, 4000);
+      if (r && r.ok) {
+        var m = tgCartModel(await r.json());
+        if (m) { tgRenderCart(m.items, m.total); return true; }
+      }
+    } catch (e) {}
+    await new Promise(function (res) { setTimeout(res, 400); });
+  }
+  return false;
+};
+clearCartDirect = async function (btn) {
+  var t0 = Date.now();
+  btn.disabled = true;
+  btn.textContent = 'Clearing...';
+  cartEl.innerHTML = '<div class="cart-empty"><span>\u2728</span>Clearing your cart...<p>This takes a moment.</p></div>';
+  var r = await tgFetchTimed('POST', '/api/cart/clear', {}, 8000);
+  var ok = !!(r && r.ok);
+  if (!ok) { r = await tgFetchTimed('DELETE', '/api/cart', null, 4000); ok = !!(r && r.ok); }
+  var secs = ((Date.now() - t0) / 1000).toFixed(1);
+  if (ok) {
+    cartEl.innerHTML = '<div class="cart-empty"><span>\u2713</span>Cart is empty<p>Tap Add on any dish to start your order.</p></div>';
+    noteEl.textContent = 'Cart cleared in ' + secs + 's';
+    var again = await tgRefreshCart();
+    if (again) noteEl.textContent = 'Cart cleared in ' + (((Date.now() - t0) / 1000).toFixed(1)) + 's';
+    return;
+  }
+  btn.disabled = false;
+  btn.textContent = 'Clear cart';
+  noteEl.textContent = 'Clear failed after ' + secs + 's. The server did not answer.';
+  tgRefreshCart();
+};
+</script>
+
+<script>
+/*ui14-instant*/
+var tgPending = [];
+var tgLast = { items: [], total: null };
+tgRenderCart = (function (orig) {
+  return function (items, total) {
+    tgLast = { items: items || [], total: (total == null ? null : total) };
+    var merged = (items || []).slice();
+    var extra = 0;
+    tgPending.forEach(function (p) { merged.push(p); extra += (p.price || 0) * (p.quantity || 1); });
+    orig(merged, total == null ? null : total + extra);
+    var nodes = cartEl.querySelectorAll('.cart-line');
+    var firstPending = nodes.length - tgPending.length;
+    for (var i = 0; i < tgPending.length; i++) {
+      var n = nodes[firstPending + i];
+      if (n) { n.classList.add('cart-pending'); var pr = n.querySelector('.cl-price'); if (pr) pr.textContent = 'adding'; }
+    }
+  };
+})(tgRenderCart);
+addDishDirect = async function (d, btn) {
+  if (!btn || btn.disabled) return;
+  btn.disabled = true;
+  btn.textContent = 'Adding';
+  var pend = { name: d.name, restaurant: d.restaurant, price: d.price || 0, quantity: 1 };
+  tgPending.push(pend);
+  tgRenderCart(tgLast.items, tgLast.total);
+  var r = null;
+  if (d.id) {
+    r = await tgFetchTimed('POST', '/api/cart/add', { dish_id: d.id, quantity: 1 }, 10000);
+    if (!(r && r.ok)) r = await tgFetchTimed('POST', '/api/cart/add', { dishId: d.id, quantity: 1 }, 10000);
+  }
+  if (r && r.ok) {
+    tgPending = [];
+    btn.classList.add('added');
+    btn.textContent = 'Added';
+    await tgRefreshCart();
+    setTimeout(function () { btn.classList.remove('added'); btn.textContent = 'Add'; btn.disabled = false; }, 1200);
+    return;
+  }
+  tgPending = tgPending.filter(function (p) { return p !== pend; });
+  tgRenderCart(tgLast.items, tgLast.total);
+  btn.disabled = false;
+  btn.textContent = 'Add';
+  noteEl.textContent = 'Could not add that dish. The server did not answer.';
+};
+</script>
+
+<script>
+/*ui15-instant-add*/
+var tgExtra = [];
+tgRenderCart = (function (orig) {
+  return function (items, total) {
+    tgLast = { items: items || [], total: (total == null ? null : total) };
+    tgPending = [];
+    var extra = 0;
+    tgExtra.forEach(function (p) { extra += (p.price || 0) * (p.quantity || 1); });
+    orig((items || []).concat(tgExtra), total == null ? null : total + extra);
+  };
+})(tgRenderCart);
+tgRefreshCart = async function () {
+  for (var attempt = 0; attempt < 3; attempt++) {
+    try {
+      var r = await tgFetchTimed('GET', '/api/cart', null, 6000);
+      if (r && r.ok) {
+        var m = tgCartModel(await r.json());
+        if (m) { tgExtra = []; tgRenderCart(m.items, m.total); return true; }
+      }
+    } catch (e) {}
+    await new Promise(function (res) { setTimeout(res, 500); });
+  }
+  return false;
+};
+addDishDirect = function (d, btn) {
+  if (!btn || btn.disabled) return;
+  btn.disabled = true;
+  btn.classList.add('added');
+  btn.textContent = 'Added';
+  var row = { name: d.name, restaurant: d.restaurant, price: d.price || 0, quantity: 1 };
+  tgExtra.push(row);
+  tgRenderCart(tgLast.items, tgLast.total);
+  setTimeout(function () { btn.classList.remove('added'); btn.textContent = 'Add'; btn.disabled = false; }, 900);
+  (async function () {
+    var r = null;
+    if (d.id) {
+      r = await tgFetchTimed('POST', '/api/cart/add', { dish_id: d.id, quantity: 1 }, 20000);
+      if (!(r && r.ok)) r = await tgFetchTimed('POST', '/api/cart/add', { dishId: d.id, quantity: 1 }, 20000);
+    }
+    if (r && r.ok) {
+      setTimeout(function () { tgRefreshCart(); }, 1200);
+      return;
+    }
+    tgExtra = tgExtra.filter(function (x) { return x !== row; });
+    tgRenderCart(tgLast.items, tgLast.total);
+    noteEl.textContent = 'Could not add ' + d.name + '. The server did not answer.';
+  })();
+  setTimeout(function () {
+    if (tgExtra.indexOf(row) >= 0) { tgExtra = tgExtra.filter(function (x) { return x !== row; }); }
+  }, 30000);
+};
+</script>
+
+<script>
+/*ui16-merge*/
+tgRenderCart = (function (orig) {
+  return function (items, total) {
+    var all = (items || []).concat(tgExtra || []);
+    var map = {}, order = [];
+    all.forEach(function (it) {
+      var name = (tgName(it) || 'Dish');
+      var rest = (tgRest(it) || '');
+      var key = name.toLowerCase() + '|' + rest.toLowerCase();
+      var qty = tgQty(it);
+      var price = tgPrice(it);
+      if (price === null) price = 0;
+      if (!map[key]) { map[key] = { name: name, restaurant: rest, price: price, quantity: qty }; order.push(key); }
+      else { map[key].quantity += qty; if (!map[key].price && price) map[key].price = price; }
+    });
+    var merged = order.map(function (k) { return map[k]; });
+    var saved = tgExtra;
+    tgExtra = [];
+    tgLast = { items: merged, total: null };
+    orig(merged, null);
+    tgExtra = saved;
+  };
+})(tgRenderCart);
+addDishDirect = function (d, btn) {
+  if (!btn || btn.disabled) return;
+  btn.disabled = true;
+  btn.classList.add('added');
+  btn.textContent = 'Added';
+  var same = null;
+  for (var i = 0; i < tgExtra.length; i++) {
+    if ((tgExtra[i].name || '').toLowerCase() === (d.name || '').toLowerCase() && (tgExtra[i].restaurant || '') === (d.restaurant || '')) { same = tgExtra[i]; break; }
+  }
+  if (same) same.quantity += 1;
+  else tgExtra.push({ name: d.name, restaurant: d.restaurant, price: d.price || 0, quantity: 1 });
+  tgRenderCart(tgLast.items, tgLast.total);
+  setTimeout(function () { btn.classList.remove('added'); btn.textContent = 'Add'; btn.disabled = false; }, 900);
+  (async function () {
+    var r = null;
+    if (d.id) {
+      r = await tgFetchTimed('POST', '/api/cart/add', { dish_id: d.id, quantity: 1 }, 20000);
+      if (!(r && r.ok)) r = await tgFetchTimed('POST', '/api/cart/add', { dishId: d.id, quantity: 1 }, 20000);
+    }
+    if (r && r.ok) { setTimeout(function () { tgRefreshCart(); }, 1200); return; }
+    noteEl.textContent = 'Could not add ' + d.name + '. The server did not answer.';
+    tgRefreshCart();
+  })();
+};
+</script>
+
+<script>
+/*ui17-clear-debug*/
+clearCartDirect = async function (btn) {
+  var t0 = Date.now();
+  btn.disabled = true;
+  btn.textContent = 'Clearing...';
+  cartEl.innerHTML = '<div class="cart-empty"><span>\u2728</span>Clearing your cart...<p>This takes a moment.</p></div>';
+  var r = await tgFetchTimed('POST', '/api/cart/clear', {}, 15000);
+  var detail = '';
+  if (r) {
+    detail = 'HTTP ' + r.status;
+    if (!r.ok) { try { detail += ' ' + JSON.stringify(await r.json()).slice(0, 160); } catch (e) {} }
+  } else {
+    detail = 'no answer from the server';
+  }
+  var secs = ((Date.now() - t0) / 1000).toFixed(1);
+  if (r && r.ok) {
+    tgExtra = [];
+    var fresh = await tgRefreshCart();
+    if (fresh) {
+      var left = cartEl.querySelectorAll('.cart-line').length;
+      if (left === 0) { noteEl.textContent = 'Cart cleared in ' + secs + 's'; return; }
+      noteEl.textContent = 'Server said cleared but ' + left + ' items are still there (' + secs + 's).';
+      return;
+    }
+    noteEl.textContent = 'Cleared in ' + secs + 's but the cart could not be re-read.';
+    return;
+  }
+  btn.disabled = false;
+  btn.textContent = 'Clear cart';
+  noteEl.textContent = 'Clear failed after ' + secs + 's: ' + detail;
+  tgRefreshCart();
+};
+</script>
+
+<script>
+/*ui18-add-debug*/
+addDishDirect = function (d, btn) {
+  if (!btn || btn.disabled) return;
+  btn.disabled = true;
+  btn.classList.add('added');
+  btn.textContent = 'Added';
+  setTimeout(function () { btn.classList.remove('added'); btn.textContent = 'Add'; btn.disabled = false; }, 900);
+  noteEl.textContent = 'Saving ' + d.name + (d.id ? ' (' + d.id + ')' : ' (no id on this dish)') + '...';
+  (async function () {
+    var r = null, detail = 'no answer';
+    if (d.id) {
+      r = await tgFetchTimed('POST', '/api/cart/add', { dish_id: d.id, quantity: 1 }, 20000);
+      if (r) { detail = 'HTTP ' + r.status; }
+      if (!(r && r.ok)) {
+        r = await tgFetchTimed('POST', '/api/cart/add', { dishId: d.id, quantity: 1 }, 20000);
+        if (r) { detail += ' then HTTP ' + r.status; }
+      }
+    } else {
+      detail = 'the dish has no id, so nothing was sent';
+    }
+    if (r && r.ok) {
+      var fresh = await tgRefreshCart();
+      noteEl.textContent = fresh ? 'Saved to your cart.' : 'Saved, but the cart could not be re-read.';
+      return;
+    }
+    if (r && !r.ok) { try { detail += ' ' + JSON.stringify(await r.json()).slice(0, 200); } catch (e) {} }
+    noteEl.textContent = 'Add failed: ' + detail;
+  })();
+};
+tgRefreshCart = async function () {
+  for (var attempt = 0; attempt < 2; attempt++) {
+    try {
+      var r = await tgFetchTimed('GET', '/api/cart', null, 8000);
+      if (r && r.ok) {
+        var m = tgCartModel(await r.json());
+        if (m) { tgExtra = []; tgRenderCart(m.items, m.total); return true; }
+      }
+    } catch (e) {}
+    await new Promise(function (res) { setTimeout(res, 400); });
+  }
+  return false;
+};
+</script>
+
+<script>
+/*ui19-add-fast*/
+addDishDirect = function (d, btn) {
+  if (!btn || btn.disabled) return;
+  btn.disabled = true;
+  btn.classList.add('added');
+  btn.textContent = 'Added';
+  setTimeout(function () { btn.classList.remove('added'); btn.textContent = 'Add'; btn.disabled = false; }, 900);
+  noteEl.textContent = 'Saving ' + d.name + '...';
+  (async function () {
+    var shapes = [{ dish_id: d.id, quantity: 1 }, { dishId: d.id, quantity: 1 }, { dish_id: d.id, qty: 1 }];
+    var detail = '';
+    for (var i = 0; i < shapes.length; i++) {
+      var r = await tgFetchTimed('POST', '/api/cart/add', shapes[i], 5000);
+      if (r && r.ok) {
+        var fresh = await tgRefreshCart();
+        noteEl.textContent = fresh ? 'Saved to your cart.' : 'Saved, but the cart could not be re-read.';
+        return;
+      }
+      detail += (r ? 'HTTP ' + r.status : 'no answer') + ' ';
+    }
+    noteEl.textContent = 'Add failed: ' + detail;
+  })();
+};
+</script>
+
+<script>
+/*ui20-add-report*/
+addDishDirect = function (d, btn) {
+  if (!btn || btn.disabled) return;
+  btn.disabled = true;
+  btn.classList.add('added');
+  btn.textContent = 'Added';
+  setTimeout(function () { btn.classList.remove('added'); btn.textContent = 'Add'; btn.disabled = false; }, 900);
+  noteEl.textContent = 'Saving ' + d.name + '...';
+  (async function () {
+    var b = addTurn('bot', 'Checking the cart with your server...');
+    var shapes = [{ dish_id: d.id, quantity: 1 }, { dishId: d.id, quantity: 1 }];
+    var lines = ['dish id: ' + (d.id || 'none')];
+    for (var i = 0; i < shapes.length; i++) {
+      var body = shapes[i];
+      var label = Object.keys(body)[0];
+      var r = await tgFetchTimed('POST', '/api/cart/add', body, 6000);
+      if (r && r.ok) {
+        var fresh = await tgRefreshCart();
+        b.innerHTML = renderMarkdown('Saved ' + d.name + ' to your cart' + (fresh ? '.' : ', but the cart could not be re-read.'));
+        noteEl.textContent = fresh ? 'Saved to your cart.' : 'Saved, but the cart could not be re-read.';
+        return;
+      }
+      var detail = r ? 'HTTP ' + r.status : 'no answer in 6s';
+      if (r && !r.ok) { try { detail += ' ' + JSON.stringify(await r.json()).slice(0, 220); } catch (e) {} }
+      lines.push(label + ' -> ' + detail);
+    }
+    b.innerHTML = renderMarkdown('Add failed.\n\n' + lines.join('\n'));
+    noteEl.textContent = 'Add failed, see the chat.';
+  })();
+};
+</script>
+
+<script>
+/*ui21-hard*/
+(function(){
+  function tok(){
+    try { var sv=JSON.parse(localStorage.getItem('twiggy-session')||'null'); if(sv&&sv.token) return sv.token; } catch(e){}
+    try { if (typeof state!=='undefined' && state && state.token) return state.token; } catch(e){}
+    return '';
+  }
+  function note(m){ try { noteEl.textContent=m; } catch(e){} }
+  function say(m){ try { addTurn('bot',m); } catch(e){ note(m); } }
+  function render(payload){
+    var items=[];
+    try {
+      var c = payload && (payload.cart || payload);
+      var raw = (c && c.items) || (payload && payload.items) || [];
+      for (var i=0;i<raw.length;i++){
+        var it=raw[i], d=it.dish||{};
+        items.push({ name: d.name||it.name||'Dish', restaurant: d.restaurant_name||it.restaurant||'', price: d.price||it.price||0, quantity: it.quantity||1 });
+      }
+    } catch(e){}
+    try { tgExtra=[]; } catch(e){}
+    try { tgLast={items:items,total:null}; } catch(e){}
+    try { tgRenderCart(items,null); } catch(e){}
+    return items;
+  }
+  window.tg21Refresh = async function(){
+    var t=tok();
+    if(!t){ note('Not signed in. Sign in again.'); return; }
+    try {
+      var r=await fetch('/api/cart',{headers:{authorization:'Bearer '+t}});
+      if(!r.ok){ note('Cart read failed: HTTP '+r.status); return; }
+      render(await r.json());
+    } catch(e){ note('Cart read failed: '+e.message); }
+  };
+  addDishDirect = async function(d, btn){
+    try { if(btn) btn.disabled=false; } catch(e){}
+    var name=(d&&d.name)||'Dish';
+    var id=(d&&(d.id||d.dish_id||d.dishId))||'';
+    if(!id){ say('That dish has no id, so it cannot be added.'); return; }
+    var b=null;
+    try { b=addTurn('bot','Saving '+name+'...'); } catch(e){}
+    note('Saving '+name+'...');
+    var t=tok();
+    if(!t){ if(b){ try{ b.textContent='You are not signed in. Sign in again and try.'; }catch(e){} } note('Not signed in.'); return; }
+    var msg='';
+    try {
+      var r=await fetch('/api/cart/add',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+t},body:JSON.stringify({dish_id:id,quantity:1})});
+      var txt=await r.text();
+      if(r.ok){
+        render(JSON.parse(txt));
+        await window.tg21Refresh();
+        msg='Added '+name+' to your cart.';
+        note('Saved to your cart.');
+      } else {
+        msg='Add failed: HTTP '+r.status+' '+txt.slice(0,180);
+        note('Add failed, see the chat.');
+      }
+    } catch(e){
+      msg='Add failed: '+e.message;
+      note('Add failed, see the chat.');
+    }
+    if(b){ try { b.textContent=msg; } catch(e){} }
+  };
+  setTimeout(function(){ try{ window.tg21Refresh(); }catch(e){} }, 600);
+})();
+</script>
+
+<script>
+/*ui22-clear*/
+(function(){
+  function tok(){
+    try { var sv=JSON.parse(localStorage.getItem('twiggy-session')||'null'); if(sv&&sv.token) return sv.token; } catch(e){}
+    try { if (typeof state!=='undefined' && state && state.token) return state.token; } catch(e){}
+    return '';
+  }
+  function note(m){ try { noteEl.textContent=m; } catch(e){} }
+  function say(m){ try { addTurn('bot',m); } catch(e){ note(m); } }
+  window.clearCartDirect = async function(btn){
+    var t=tok();
+    if(!t){ say('You are not signed in. Sign in again.'); return; }
+    try { if(btn){ btn.disabled=true; btn.textContent='Clearing...'; } } catch(e){}
+    note('Clearing the cart...');
+    var msg='';
+    try {
+      var r=await fetch('/api/cart/clear',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+t},body:'{}'});
+      var txt=await r.text();
+      if(r.ok){
+        try { tgExtra=[]; } catch(e){}
+        try { tgLast={items:[],total:null}; } catch(e){}
+        try { tgRenderCart([],null); } catch(e){}
+        if(window.tg21Refresh) await window.tg21Refresh();
+        msg='Cart cleared.';
+        note('Cart is empty.');
+      } else {
+        msg='Clear failed: HTTP '+r.status+' '+txt.slice(0,160);
+        note('Clear failed, see the chat.');
+      }
+    } catch(e){
+      msg='Clear failed: '+e.message;
+      note('Clear failed, see the chat.');
+    }
+    try { if(btn){ btn.disabled=false; btn.textContent='Clear cart'; } } catch(e){}
+    say(msg);
+  };
+  document.addEventListener('click', function(ev){
+    var el = ev.target && ev.target.closest ? ev.target.closest('button, a, [role="button"]') : null;
+    if(!el) return;
+    var t=(el.textContent||'').trim().toLowerCase();
+    if(t==='clear' || t==='clear cart' || t==='clear all' || t==='empty cart'){
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      window.clearCartDirect(el);
+    }
+  }, true);
+})();
+</script>
+
+<script>
+/*ui23-remove*/
+(function(){
+  function tok(){
+    try { var sv=JSON.parse(localStorage.getItem('twiggy-session')||'null'); if(sv&&sv.token) return sv.token; } catch(e){}
+    try { if (typeof state!=='undefined' && state && state.token) return state.token; } catch(e){}
+    return '';
+  }
+  function note(m){ try { noteEl.textContent=m; } catch(e){} }
+  function say(m){ try { addTurn('bot',m); } catch(e){ note(m); } }
+  function build(payload){
+    var c = payload && (payload.cart || payload);
+    var raw = (c && c.items) || (payload && payload.items) || [];
+    return raw.map(function(it){
+      var d = it.dish || {};
+      return { id: it.dish_id || it.dishId || d.id || '', name: d.name || it.name || 'Dish', restaurant: d.restaurant_name || '', price: d.price || 0, quantity: it.quantity || 1 };
+    });
+  }
+  window.__tgCart = [];
+  function draw(payload){
+    window.__tgCart = build(payload);
+    var plain = window.__tgCart.map(function(i){ return { name: i.name, restaurant: i.restaurant, price: i.price, quantity: i.quantity }; });
+    try { tgExtra = []; } catch(e){}
+    try { tgLast = { items: plain, total: null }; } catch(e){}
+    try { tgRenderCart(plain, null); } catch(e){}
+    setTimeout(decorate, 0);
+  }
+  function decorate(){
+    var rows = document.querySelectorAll('.cart-line');
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      if (row.querySelector('.cl-remove')) continue;
+      var it = window.__tgCart[i];
+      if (!it || !it.id) continue;
+      var b = document.createElement('button');
+      b.className = 'cl-remove';
+      b.type = 'button';
+      b.textContent = '\u2212';
+      b.title = it.quantity > 1 ? 'Remove one ' + it.name : 'Remove ' + it.name;
+      b.style.cssText = 'flex:0 0 auto;border:0;background:#fdf1e3;color:#a8663a;font-weight:800;font-size:15px;line-height:1;border-radius:9px;padding:6px 9px;cursor:pointer';
+      b.addEventListener('click', function(dishId, name, qty){
+        return function(ev){ ev.preventDefault(); ev.stopPropagation(); removeOne(dishId, name, qty); };
+      }(it.id, it.name, it.quantity));
+      row.appendChild(b);
+    }
+  }
+  async function removeOne(dishId, name, qty){
+    var t = tok();
+    if (!t) { say('You are not signed in. Sign in again.'); return; }
+    try {
+      var body = qty > 1 ? { dish_id: dishId, quantity: 1 } : { dish_id: dishId };
+      var r = await fetch('/api/cart/remove', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + t }, body: JSON.stringify(body) });
+      var txt = await r.text();
+      if (!r.ok) { say('Could not remove ' + name + ': HTTP ' + r.status + ' ' + txt.slice(0, 140)); return; }
+      if (qty <= 1) note('Removed ' + name + '.');
+      await window.tg21Refresh();
+    } catch(e) { say('Could not remove ' + name + ': ' + e.message); }
+  }
+  window.tg21Refresh = async function(){
+    var t = tok();
+    if (!t) { note('Not signed in. Sign in again.'); return; }
+    try {
+      var r = await fetch('/api/cart', { headers: { authorization: 'Bearer ' + t } });
+      if (!r.ok) { note('Cart read failed: HTTP ' + r.status); return; }
+      draw(await r.json());
+    } catch(e) { note('Cart read failed: ' + e.message); }
+  };
+  var orig = tgRenderCart;
+  tgRenderCart = function(items, total){ orig(items, total); setTimeout(decorate, 0); };
+  setTimeout(function(){ try { window.tg21Refresh(); } catch(e){} }, 700);
+})();
+</script>
+
+<style>
+/*ui24-profile*/
+.profile-btn{display:flex;align-items:center;gap:10px;padding:7px 12px 7px 8px;border:1px solid rgba(190,150,105,.28);background:linear-gradient(180deg,#fffdfa,#fff6ee);border-radius:999px;box-shadow:0 10px 24px -18px rgba(120,60,20,.85);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.profile-btn:hover{transform:translateY(-1px);box-shadow:0 16px 30px -20px rgba(120,60,20,.95)}
+.pf-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(140deg,#ff9a5b,#ff5f6d 62%,#c2478f);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 6px 14px -8px rgba(255,95,109,.9);position:relative}
+.pf-av::after{content:"\2726";position:absolute;top:-5px;right:-5px;font-size:10px;color:#ffb37a;text-shadow:0 0 7px rgba(255,150,90,.95)}
+.pf-av.lg{width:52px;height:52px;font-size:20px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.5),0 10px 22px -12px rgba(255,95,109,.95)}
+.profile-menu{position:absolute;right:0;top:calc(100% + 10px);width:330px;padding:0;border:1px solid rgba(190,150,105,.24);border-radius:22px;background:linear-gradient(180deg,#fffdfa 0%,#fff7ef 100%);box-shadow:0 30px 70px -28px rgba(90,40,10,.55);overflow:hidden;z-index:60}
+.profile-menu::before{content:"";display:block;height:58px;background:linear-gradient(120deg,#ffb37a 0%,#ff7f6a 46%,#d95ea0 100%)}
+.pm-head{display:flex;align-items:center;gap:12px;padding:0 16px;margin-top:-30px}
+.pm-id{display:flex;flex-direction:column;gap:2px;padding-bottom:4px}
+.pm-id b{font-size:13.5px;color:#2f2419}
+.pm-id span{font-size:11.5px;color:#8d6b55}
+.pm-rows{display:grid;gap:7px;padding:12px 14px 6px}
+.pm-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;border:1px solid rgba(190,150,105,.18);border-radius:13px;background:rgba(255,255,255,.8)}
+.pm-row span{display:flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#a2896f}
+.pm-row b{font-size:13px;color:#2f2419;font-weight:700;text-align:right}
+.pm-row:nth-child(1) span::before{content:"\1F957"}
+.pm-row:nth-child(2) span::before{content:"\1F4CD"}
+.pm-row:nth-child(3) span::before{content:"\20B9";font-weight:800;color:#c47a3f}
+.pm-row:nth-child(4) span::before{content:"\26A0"}
+.pm-logout{width:calc(100% - 28px);margin:6px 14px 14px;border:0;border-radius:13px;padding:11px 14px;font-size:13px;font-weight:700;color:#a8663a;background:#fdf1e3;cursor:pointer;transition:background .18s ease,transform .18s ease}
+.pm-logout:hover{background:#f9e4d0;transform:translateY(-1px)}
+</style>
+
+<style>
+/*ui25-profile2*/
+.profile-btn{border-radius:999px;background:linear-gradient(180deg,#fffdfa,#fff5ec);border:1px solid rgba(190,150,105,.3)}
+.profile-menu{width:344px;max-width:calc(100vw - 24px);border-radius:24px;background:#fffdfa;border:1px solid rgba(190,150,105,.26);box-shadow:0 40px 90px -40px rgba(90,40,10,.6),0 1px 0 #fff inset}
+.profile-menu::before{display:none}
+.profile-menu .pm-head{align-items:center;gap:14px;padding:20px 18px 16px;margin-top:0;background:radial-gradient(150px 90px at 14% 0%,rgba(255,158,94,.35),transparent 72%);border-bottom:1px solid rgba(190,150,105,.16)}
+.profile-menu .pm-id b{font-family:"Fraunces",Georgia,serif;font-size:17px;letter-spacing:-.01em;color:#2b1a10;display:flex;align-items:center;gap:6px}
+.profile-menu .pm-id b::after{content:"\2726";font-size:11px;color:#ff9a5b}
+.profile-menu .pm-id span{font-size:11.5px;color:#9a8574}
+.profile-menu .pf-av.lg{width:56px;height:56px;font-size:21px}
+.profile-menu .pm-rows{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:14px 16px 8px}
+.profile-menu .pm-row{flex-direction:column;align-items:flex-start;gap:5px;padding:11px 12px;border-radius:14px;background:#fff;border:1px solid rgba(190,150,105,.2);box-shadow:0 8px 18px -16px rgba(120,60,20,.9)}
+.profile-menu .pm-row span{font-size:9.5px;letter-spacing:.14em;color:#b09a84}
+.profile-menu .pm-row span::before{content:none}
+.profile-menu .pm-row b{font-size:14px;color:#2b1a10;text-align:left}
+.profile-menu .pm-row:nth-child(3) b{font-family:"Fraunces",Georgia,serif;font-size:18px;color:#c2632f}
+.profile-menu .pm-logout{width:calc(100% - 32px);margin:8px 16px 16px;border-radius:14px;background:#fdf3e8;color:#a8663a;border:1px solid rgba(190,150,105,.28)}
+.profile-menu .pm-logout:hover{background:#f9e7d6}
+</style>
+
+<style>
+/*ui26-profile3*/
+.profile-btn{background:#fff;border:1px solid rgba(120,80,40,.18);border-radius:999px;box-shadow:0 8px 20px -16px rgba(60,25,5,.55)}
+.profile-btn .pf-txt b{color:#1d1207;font-size:13px}
+.profile-btn .pf-txt span{color:#7c6754;font-size:11px}
+.profile-menu{width:346px;max-width:calc(100vw - 24px);background:#fff;border:1px solid rgba(120,80,40,.16);border-radius:22px;box-shadow:0 30px 70px -30px rgba(60,25,5,.5),0 2px 6px rgba(60,25,5,.07);overflow:hidden}
+.profile-menu::before{content:"";display:block;height:5px;background:linear-gradient(90deg,#ff9a5b 0%,#ff5f6d 55%,#c2478f 100%)}
+.profile-menu .pm-head{padding:18px 18px 15px;margin-top:0;background:radial-gradient(170px 110px at 10% 0%,rgba(255,150,90,.16),transparent 70%);border-bottom:1px solid rgba(120,80,40,.1)}
+.profile-menu .pm-id b{font-family:"Fraunces",Georgia,serif;font-size:18.5px;color:#1d1207;letter-spacing:-.01em}
+.profile-menu .pm-id b::after{content:"\2726";font-size:11px;color:#ff8a4c;margin-left:6px}
+.profile-menu .pm-id span{font-size:12px;color:#7c6754}
+.profile-menu .pf-av.lg{width:58px;height:58px;font-size:22px;box-shadow:inset 0 0 0 3px #fff,0 10px 22px -10px rgba(255,95,109,.9)}
+.profile-menu .pm-rows{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 16px 10px}
+.profile-menu .pm-rows::after{content:"Your diet, allergens and budget apply to every order.";grid-column:1 / -1;font-size:11px;line-height:1.45;color:#9c8672;padding:6px 2px 0}
+.profile-menu .pm-row{background:#fdf7f1;border:1px solid rgba(120,80,40,.1);border-radius:14px;padding:10px 12px;box-shadow:none}
+.profile-menu .pm-row span{font-size:9.5px;letter-spacing:.14em;color:#9c8672}
+.profile-menu .pm-row b{font-size:14.5px;color:#241609}
+.profile-menu .pm-row:nth-child(3) b{font-family:"Fraunces",Georgia,serif;font-size:19px;color:#e0642f}
+.profile-menu .pm-logout{width:calc(100% - 32px);margin:4px 16px 16px;background:#fff;border:1px solid rgba(120,80,40,.18);color:#b4552b;font-weight:700;border-radius:14px}
+.profile-menu .pm-logout:hover{background:#fdf3e8}
+</style>
+
+<style>
+/*ui30-crops*/
+.dc-photo{overflow:hidden}
+.dc-photo img{transition:transform .35s ease}
+</style>
+
+<script>
+/*ui30-crops*/
+(function(){
+  var POS=['50% 50%','32% 62%','68% 34%','50% 20%'];
+  var SCALE=[1,1.16,1.26,1.1];
+  function apply(){
+    var imgs = Array.prototype.slice.call(document.querySelectorAll('.dc-photo img'));
+    if(!imgs.length) return;
+    var groups = {};
+    imgs.forEach(function(img){
+      var src = img.getAttribute('src') || '';
+      if(!groups[src]) groups[src] = [];
+      groups[src].push(img);
+    });
+    Object.keys(groups).forEach(function(src){
+      var list = groups[src];
+      list.forEach(function(img, i){
+        var v = list.length > 1 ? (i % 4) : 0;
+        img.style.objectPosition = POS[v];
+        img.style.transform = v ? 'scale(' + SCALE[v] + ')' : '';
+        img.style.transformOrigin = 'center';
+      });
+    });
+  }
+  var timer = null;
+  function soon(){ if(timer) return; timer = setTimeout(function(){ timer = null; apply(); }, 120); }
+  var obs = new MutationObserver(soon);
+  obs.observe(document.body, { childList: true, subtree: true });
+  setTimeout(apply, 600);
+})();
+</script>
+
+<script>
+/*ui31-fallback*/
+(function(){
+  var MAP = [
+    [/biryani|pulao|fried rice|jeera|rice/i, '/img/dishes/biryani.jpg'],
+    [/dosa|uttapam|pesarattu/i, '/img/dishes/dosa.jpg'],
+    [/idli|vada|sambar|upma|pongal/i, '/img/dishes/idli.jpg'],
+    [/salad|bowl|quinoa|raita|sprout|slaw/i, '/img/dishes/salad1.jpg'],
+    [/paneer|palak|kofta/i, '/img/dishes/paneer.jpg'],
+    [/kebab|tikka|tandoori|chicken|mutton|grill|seekh|fish|egg/i, '/img/dishes/tikka.jpg'],
+    [/masala|curry|thali|combo|gravy|dal/i, '/img/dishes/dal.jpg'],
+    [/noodle|chowmein|manchurian|hakka|pasta/i, '/img/food1.jpg'],
+    [/pizza/i, '/img/food3.jpg'],
+    [/burger/i, '/img/food1.jpg'],
+    [/sandwich|wrap|roll|shawarma/i, '/img/dishes/sandwich.jpg'],
+    [/soup/i, '/img/food2.jpg'],
+    [/sweet|jamun|halwa|kheer|dessert|gulab/i, '/img/food4.jpg'],
+    [/lassi|juice|shake|drink|coffee|tea|soda|water/i, '/img/food4.jpg'],
+    [/naan|roti|paratha|bread|chapati/i, '/img/food1.jpg'],
+    [/chaat|puri|bhel|samosa|snack|pakora/i, '/img/food3.jpg']
+  ];
+  var DEFAULT = "'/img/food1.jpg'";
+  function pick(text){
+    var t = String(text || '');
+    for (var i = 0; i < MAP.length; i++) { if (MAP[i][0].test(t)) return MAP[i][1]; }
+    return DEFAULT;
+  }
+  document.addEventListener('error', function(ev){
+    var img = ev.target;
+    if (!img || img.tagName !== 'IMG' || img.getAttribute('data-tgfix') === '1') return;
+    img.setAttribute('data-tgfix', '1');
+    img.src = pick(img.getAttribute('alt') || '');
+  }, true);
+  function sweep(){
+    var imgs = document.querySelectorAll('.dc-photo img');
+    for (var i = 0; i < imgs.length; i++) {
+      var im = imgs[i];
+      if (im.getAttribute('data-tgfix') === '1') continue;
+      if (im.complete && im.naturalWidth === 0 && im.getAttribute('src')) {
+        im.setAttribute('data-tgfix', '1');
+        im.src = pick(im.getAttribute('alt') || '');
+      }
+    }
+  }
+  setInterval(sweep, 1200);
+  setTimeout(sweep, 500);
+})();
 </script>
 </body>
 </html>
