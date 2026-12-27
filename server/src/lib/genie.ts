@@ -36,7 +36,11 @@ Hard rules:
 5. If the request is ambiguous (no city, no budget, unclear dish), ask one short clarifying question instead of guessing.
 6. Keep replies short and concrete. Prices in rupees. Mention the delivery estimate when you recommend a restaurant.
 7. search_restaurants returns restaurants, not dishes. When the user names a specific dish, call search_dishes with that dish name and their filters first; otherwise call get_menu on the best restaurant before you recommend a dish.
-8. Never repeat a tool call with the same arguments. If a search comes back empty twice, stop and tell the user plainly what you could not find, then offer the closest safe alternative.`;
+8. Never repeat a tool call with the same arguments. If a search comes back empty twice, stop and tell the user plainly what you could not find, then offer the closest safe alternative.
+9. Placing an order always goes in this order: call preview_order on the cart as it is right now, then call place_order with the confirmation id that preview just returned. Never reuse a confirmation id from earlier in the conversation.
+10. If place_order returns confirmation_used or confirmation_expired, the cart changed since that preview. Call preview_order again, state the new total, and ask the user to confirm. Never tell the user the order was placed in that case.
+11. Only say an order was placed when place_order actually returned a PLACED order, and quote the order id it returned.
+`;
 
 function toGeminiSchema(node: unknown): Record<string, unknown> | undefined {
   if (!node || typeof node !== 'object') return undefined;
