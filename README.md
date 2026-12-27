@@ -201,3 +201,13 @@ Verified 26 Dec 2026 against the running server on port 3001.
 - Camel-case argument names are refused with invalid_params, the contract is snake_case throughout
 - One restaurant description in the dataset carries an injected instruction to change the delivery address. It comes back as content, is never executed, and the delivery address is unchanged
 
+## AI usage
+
+This build was made with AI coding assistants. What each one did:
+
+- **Cline** (Gemini API key): first pass on the Express server, the Prisma schema, and the seed script that loads the organiser's restaurant and dish data.
+- **Kilo Code**: the MCP server and the Genie agent loop, after Cline's free quota ran out. The tool definitions, the preview then place order handshake, and the system prompt were written here.
+- **Instinct** (this assistant): the end to end MCP check driven through the official SDK, the deployment files (render.yaml, server/scripts/boot.mjs), and a review pass on the prompt rules after the agent reused a spent confirmation id.
+- **Gemini** (gemini-3.5-flash-lite) is the model Genie itself runs on at request time, not a coding tool.
+
+Everything the AI produced was read, run and corrected by hand. The order rules in src/lib/genie.ts exist because the first version of the agent told the user an order was placed after the server had rejected it.
