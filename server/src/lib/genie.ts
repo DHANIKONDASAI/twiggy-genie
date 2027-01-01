@@ -165,23 +165,43 @@ export async function runGenie(options: {
     }));
 
     for (let round = 0; round < maxRounds; round += 1) {
-      const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
-        {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemPrompt }] },
-            contents,
-            tools: [{ functionDeclarations }],
-            generationConfig: { temperature: 0.2 },
-          }),
-        },
-      );
+      const modelUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+      const modelBody = JSON.stringify({
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents,
+        tools: [{ functionDeclarations }],
+        generationConfig: { temperature: 0.2 },
+      });
 
-      if (!response.ok) {
-        const detail = await response.text();
-        onEvent({ type: 'error', message: `LLM ${response.status}: ${detail.slice(0, 400)}` });
+      let response: Awaited<ReturnType<typeof fetch>> | undefined;
+      let lastError = '';
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        try {
+          const res = await fetch(modelUrl, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: modelBody,
+          });
+          if (res.ok) {
+            response = res;
+            break;
+          }
+          lastError = `LLM ${res.status}: ${(await res.text()).slice(0, 400)}`;
+          const transient =
+            res.status === 429 ||
+            res.status >= 500 ||
+            /UNAVAILABLE|overloaded|high demand|RESOURCE_EXHAUSTED|DEADLINE_EXCEEDED/i.test(lastError);
+          if (!transient) break;
+        } catch (error) {
+          lastError = error instanceof Error ? error.message : String(error);
+        }
+        if (attempt === 0) await new Promise<void>((resolve) => setTimeout(resolve, 1000));
+      }
+
+      if (!response) {
+        console.error('[llm error]', lastError);
+        onEvent({ type: 'text', text: "I'm getting too many requests right now, give me a moment and ask again." });
+        onEvent({ type: 'done' });
         return;
       }
 
