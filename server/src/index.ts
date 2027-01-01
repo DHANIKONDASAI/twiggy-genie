@@ -32,6 +32,15 @@ app.use('/api/auth', authRouter);
 app.use('/api/genie', genieRouter);
 app.get('/health', (_req, res) => res.json({ ok: true }));
 
+app.get('/api/health', async (_req: Request, res: Response) => {
+  try {
+    await db.$queryRaw`SELECT 1`;
+    res.json({ ok: true, db: 'up' });
+  } catch {
+    res.status(503).json({ ok: false, db: 'down' });
+  }
+});
+
 // ============================================================================
 // POST /api/eval/token - create a fresh user + opaque MCP bearer token
 // ============================================================================
